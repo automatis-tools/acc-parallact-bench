@@ -1,0 +1,6 @@
+#!/bin/sh
+# Lint before a push: every script must compile, and every published result must be valid JSON.
+set -e
+python3 -m py_compile bench/*.py bench/proto/*.py
+git ls-files 'results/*.json' | python3 -c 'import json, sys; [json.load(open(f.strip())) for f in sys.stdin]'
+sh -n bench/make_home.sh
