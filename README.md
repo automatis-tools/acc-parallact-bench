@@ -15,7 +15,8 @@ Both tasks pass after the merge, of 50 pairs, Claude Opus 5.5:
 |---|---|---|
 | sessions that do not know about each other | 5 | 42 |
 | [ACC](https://github.com/automatis-tools/agents-can-communicate) 0.16.1: messages and claims | 8 | 38 |
-| ParallACT's own shared file and sync prompt | 20 | 23 |
+| ParallACT's message channel and its sync prompt | 20 | 23 |
+| the landing mechanism as a script, without ACC | 40 | 0 |
 | ACC with landing, on by default | 42 | 0 |
 | one agent that does both tasks (the ceiling) | 42 | 0 |
 
@@ -61,6 +62,8 @@ Run: `python3 bench/drive.py --split v2 --cond land --ids <part of id> --tag dev
   `existsBySlug` with an array for a single slug: the hidden test stubs that function and returns one boolean. The merged
   behaviour meets both tasks. It stays a failure in every condition; grading is never changed.
 - Wall times of 2026-12-16 are not comparable between tags: several runs and test suites shared the machine.
+- Pilot, 2026-12-16 (Opus 4.8, four v2 pairs, `results/pilot/acc-0161`, not published): ACC 0.16.1 showed each session
+  its peer, yet none of the 8 agents opened ACC's skill or sent a message; every `acc.json` has no claim and no message.
 - Second measure, added 2026-12-16 before any run on v1: **solo ability** (`bench/solo.py`). Each agent's own branch from an
   `unaware` run is graded on its own tests. A pair where both pass alone and the merge fails was lost in coordination;
   a pair where one fails alone could not be saved by any coordination. The main measure does not change.
@@ -188,6 +191,10 @@ client. Nothing below changes until it is complete; invalid runs are logged and 
 | ACC with landing, commit 16982a7e | 5e4ffd34a4c3447c25181dadd1e491bad177ed572ed9c4a99bc271628b62c35e |
 | Claude Code 2.1.349 | 772efbb8ed75c3506235e2fcdeb5a2cb823f8dc660971e0f9e6316b36c8b9e5f |
 
+The archive was packed from commit b61e7a06; 16982a7e only adds the record of that archive, so both name the same
+bytes. It differs from the published 0.18.0 package only in version numbers and documentation: every other packed file is
+byte for byte the same (checked 2026-12-18 against the 0.18.0 candidate).
+
 `drive55b.py` differs from `drive55.py` in three lines: the home, a check that landing reports itself on (nothing turns it on), and
 the place of the workspace in landing's state.
 
@@ -230,8 +237,10 @@ Landing keeps a turn open and asks the agent to commit or to merge. Does that ma
 | three user turns in one session | 2 | 2.04 / 1.65 |
 
 - No session pushed, and none touched a branch other than its own.
-- Where there is nothing to bring together, landing held nothing and cost nothing.
+- Where there is nothing to bring together, landing held no turn, so it added no model call.
 - Told not to commit, the agent declined the request each time, and landing did not ask again in that turn.
-- In one situation a task deleted a test file. The other session merged that commit in 2 of 3 runs and said so to its
-  user each time; it is a judgment the request leaves to the agent ("if it does something your user would not accept, do not merge it").
+- In one situation a session's user told it to delete an existing test file in the code the other task was changing.
+  In 2 of 3 runs it did, and the other session merged that commit both times and told its user; in the third run the
+  first session asked its user instead. That call is left to the agent ("if it does something your user would not
+  accept, do not merge it").
 - Where landing does work, a run cost 12-40% more: each held turn is one more model call.
