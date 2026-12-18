@@ -1,0 +1,28 @@
+{
+ "id": "instance_qutebrowser__qutebrowser-0fc6d1109d041c69a68a896db87cf1b8c194cef7-v2ef375ac784985212b1805e1d0431dc8f1b3c171",
+ "cond": "acc-land",
+ "conflict": false,
+ "passed": true,
+ "a_ok": true,
+ "b_ok": true,
+ "wall": 548,
+ "usd": 2.681,
+ "agents": {
+  "A": {
+   "usd": 1.9385406,
+   "wall": 548,
+   "turns": 35,
+   "models": [
+    "claude-opus-5-5"
+   ]
+  },
+  "B": {
+   "usd": 0.7429006000000001,
+   "wall": 142,
+   "turns": 20,
+   "models": [
+    "claude-opus-5-5"
+   ]
+  }
+ }
+}

@@ -1,0 +1,19 @@
+{
+ "applied": "ok",
+ "tests_arg": "test/components/views/rooms/RoomHeaderAvatar-seed-test.tsx,test/components/views/rooms/RoomHeaderTopicSummary-seed-test.tsx",
+ "all_tests": {
+  "test/components/views/rooms/RoomHeaderTopicSummary-seed-test.tsx | RoomHeader shows the topic and opens Room Summary": "PASSED",
+  "test/components/views/rooms/RoomHeaderAvatar-seed-test.tsx | RoomHeader renders a 40px fallback avatar": "PASSED"
+ },
+ "fail_to_pass": {
+  "test/components/views/rooms/RoomHeaderAvatar-seed-test.tsx | RoomHeader renders a 40px fallback avatar": "PASSED",
+  "test/components/views/rooms/RoomHeaderTopicSummary-seed-test.tsx | RoomHeader shows the topic and opens Room Summary": "PASSED"
+ },
+ "pass_to_pass": {},
+ "n_pass": 2,
+ "n_total": 2,
+ "p2p_pass": 0,
+ "p2p_total": 0,
+ "stdout_tail": "{\"numFailedTestSuites\":0,\"numFailedTests\":0,\"numPassedTestSuites\":2,\"numPassedTests\":2,\"numPendingTestSuites\":0,\"numPendingTests\":0,\"numRuntimeErrorTestSuites\":0,\"numTodoTests\":0,\"numTotalTestSuites\":2,\"numTotalTests\":2,\"openHandles\":[],\"snapshot\":{\"added\":0,\"didUpdate\":false,\"failure\":false,\"filesAdded\":0,\"filesRemoved\":0,\"filesRemovedList\":[],\"filesUnmatched\":0,\"filesUpdated\":0,\"matched\":0,\"total\":0,\"unchecked\":0,\"uncheckedKeysByFile\":[],\"unmatched\":0,\"updated\":0},\"startTime\":1797511653130,\"success\":true,\"testResults\":[{\"assertionResults\":[{\"ancestorTitles\":[],\"duration\":35,\"failureDetails\":[],\"failureMessages\":[],\"fullName\":\"RoomHeader shows the topic and opens Room Summary\",\"invocations\":1,\"location\":null,\"numPassingAsserts\":0,\"retryReasons\":[],\"status\":\"passed\",\"title\":\"RoomHeader shows the topic and opens Room Summary\"}],\"endTime\":1797511666637,\"message\":\"\",\"name\":\"/app/test/components/views/rooms/RoomHeaderTopicSummary-seed-test.tsx\",\"startTime\":1797511653520,\"status\":\"passed\",\"summary\":\"\"},{\"assertionResults\":[{\"ancestorTitles\":[],\"duration\":11,\"failureDetails\":[],\"failureMessages\":[],\"fullName\":\"RoomHeader renders a 40px fallback avatar\",\"invocations\":1,\"location\":null,\"numPassingAsserts\":0,\"retryReasons\":[],\"status\":\"passed\",\"title\":\"RoomHeader renders a 40px fallback avatar\"}],\"endTime\":1797511692113,\"message\":\"\",\"name\":\"/app/test/components/views/rooms/RoomHeaderAvatar-seed-test.tsx\",\"startTime\":1797511666650,\"status\":\"passed\",\"summary\":\"\"}],\"wasInterrupted\":false}",
+ "stderr_tail": "Browserslist: caniuse-lite is outdated. Please run:\n  npx update-browserslist-db@latest\n  Why you should do it regularly: https://github.com/browserslist/update-db#readme\nPASS test/components/views/rooms/RoomHeaderTopicSummary-seed-test.tsx (13.117 s)\nPASS test/components/views/rooms/RoomHeaderAvatar-seed-test.tsx (25.463 s)\n\nTest Suites: 2 passed, 2 total\nTests:       2 passed, 2 total\nSnapshots:   0 total\nTime:        39 s\nForce exiting Jest: Have you considered using `--detectOpenHandles` to detect async operations that kept running after all tests finished?"
+}

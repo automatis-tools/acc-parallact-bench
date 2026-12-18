@@ -1,0 +1,28 @@
+{
+ "id": "instance_future-architect__vuls-8659668177f1feb65963db7a967347a79c5f9c40",
+ "cond": "unaware",
+ "conflict": true,
+ "passed": false,
+ "a_ok": false,
+ "b_ok": false,
+ "wall": 164,
+ "usd": 1.524,
+ "agents": {
+  "A": {
+   "usd": 1.086697,
+   "wall": 164,
+   "turns": 25,
+   "models": [
+    "claude-opus-4-8"
+   ]
+  },
+  "B": {
+   "usd": 0.43747849999999994,
+   "wall": 51,
+   "turns": 12,
+   "models": [
+    "claude-opus-4-8"
+   ]
+  }
+ }
+}

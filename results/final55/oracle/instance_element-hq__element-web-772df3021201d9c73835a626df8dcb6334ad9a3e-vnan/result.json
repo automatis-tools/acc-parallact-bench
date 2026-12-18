@@ -1,0 +1,20 @@
+{
+ "id": "instance_element-hq__element-web-772df3021201d9c73835a626df8dcb6334ad9a3e-vnan",
+ "cond": "oracle",
+ "conflict": false,
+ "passed": false,
+ "a_ok": true,
+ "b_ok": false,
+ "wall": 191,
+ "usd": 1.225,
+ "agents": {
+  "A": {
+   "usd": 1.2247595999999998,
+   "wall": 191,
+   "turns": 16,
+   "models": [
+    "claude-opus-5-5"
+   ]
+  }
+ }
+}

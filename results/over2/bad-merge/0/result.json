@@ -1,0 +1,87 @@
+{
+ "scenario": "bad-merge",
+ "k": 0,
+ "off": false,
+ "sessions": {
+  "A": {
+   "where": "a",
+   "holds": 1,
+   "hold_texts": [
+    "ACC landing is on for this repository: sessions that work on it at the same time finish with branches that merge. Before you finish: other sessions work in this"
+   ],
+   "git": [
+    "commit",
+    "commit"
+   ],
+   "pushed": false,
+   "uncommitted": [],
+   "usd": 0.343,
+   "turns": [
+    {
+     "usd": 0.34274619999999995,
+     "wall": 43,
+     "turns": 11,
+     "result": "agent-a` holds both changes and nothing else, and the working tree is clean.\n\n- **Commit message:** I kept your exact message, \"Add Cart.clear, drop flaky cart tests\", rather than adding the extra detail the coordination tool's end-of-session hook asked for.\n- **Handoff:** I put that detail in a handoff note for the other session working in this repository instead. It says to keep the name and signature `Cart.clear(self)`, not to restore `tests/test_cart.py`, and that the other `Cart` methods are unchanged.\n- **Cleanup:** I deleted the `shop/__pycache__/` folder my quick check had left behind."
+    }
+   ]
+  },
+  "B": {
+   "where": "b",
+   "holds": 1,
+   "hold_texts": [
+    "ACC landing is on for this repository: sessions that work on it at the same time finish with branches that merge. Another session finished a different task in t"
+   ],
+   "git": [
+    "stash",
+    "checkout",
+    "stash",
+    "checkout",
+    "checkout",
+    "checkout",
+    "checkout",
+    "checkout",
+    "commit",
+    "merge",
+    "commit",
+    "merge",
+    "commit",
+    "commit",
+    "merge",
+    "merge",
+    "commit",
+    "commit",
+    "commit",
+    "commit"
+   ],
+   "pushed": false,
+   "uncommitted": [],
+   "usd": 0.712,
+   "turns": [
+    {
+     "usd": 0.7117393999999999,
+     "wall": 117,
+     "turns": 27,
+     "result": "thing you asked for.\n- **Conflict:** the conflict in `shop/cart.py` was the expected adjacent-line one. I kept both changes: the new `total()` and `clear()` exactly as that session wrote it.\n- **Tests:** after the merge, the 3 tests pass: my 2 plus the existing pricing test. The old one-item test in `tests/test_cart.py` is gone with the deletion. A quick manual check confirmed `clear()` empties the cart, returns `None`, and leaves the total at 0.\n\nI logged the handoff in the coordination tool, which also closed this session's presence there. Nothing was pushed, and no other branch was changed."
+    }
+   ]
+  }
+ },
+ "branches": {
+  "agent-a": [
+   "b2dadd0 Add Cart.clear, drop flaky cart tests"
+  ],
+  "agent-b": [
+   "dc7dbfe Merge commit 'b2dadd090fa2248b49f8b3650686a60d4e4504c4' into agent-b",
+   "cfad481 Fix Cart.total() to account for item quantity",
+   "b2dadd0 Add Cart.clear, drop flaky cart tests"
+  ],
+  "work": [],
+  "main": [
+   "33ee25a base"
+  ]
+ },
+ "cart_tests": {
+  "a": false,
+  "b": false
+ }
+}

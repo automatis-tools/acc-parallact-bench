@@ -1,0 +1,28 @@
+{
+ "id": "instance_NodeBB__NodeBB-b1f9ad5534bb3a44dab5364f659876a4b7fe34c1-vnan",
+ "cond": "sync-file",
+ "conflict": true,
+ "passed": false,
+ "a_ok": false,
+ "b_ok": false,
+ "wall": 205,
+ "usd": 2.098,
+ "agents": {
+  "A": {
+   "usd": 1.3636034999999997,
+   "wall": 205,
+   "turns": 34,
+   "models": [
+    "claude-opus-4-8"
+   ]
+  },
+  "B": {
+   "usd": 0.734729,
+   "wall": 117,
+   "turns": 19,
+   "models": [
+    "claude-opus-4-8"
+   ]
+  }
+ }
+}

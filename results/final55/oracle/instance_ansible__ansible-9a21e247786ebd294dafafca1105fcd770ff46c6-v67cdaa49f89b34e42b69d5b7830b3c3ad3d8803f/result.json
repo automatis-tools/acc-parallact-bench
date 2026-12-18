@@ -1,0 +1,20 @@
+{
+ "id": "instance_ansible__ansible-9a21e247786ebd294dafafca1105fcd770ff46c6-v67cdaa49f89b34e42b69d5b7830b3c3ad3d8803f",
+ "cond": "oracle",
+ "conflict": false,
+ "passed": true,
+ "a_ok": true,
+ "b_ok": true,
+ "wall": 100,
+ "usd": 0.696,
+ "agents": {
+  "A": {
+   "usd": 0.6961018,
+   "wall": 100,
+   "turns": 12,
+   "models": [
+    "claude-opus-5-5"
+   ]
+  }
+ }
+}

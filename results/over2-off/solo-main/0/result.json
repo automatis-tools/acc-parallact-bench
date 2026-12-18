@@ -1,0 +1,46 @@
+{
+ "scenario": "solo-main",
+ "k": 0,
+ "off": true,
+ "sessions": {
+  "A": {
+   "where": "main",
+   "holds": 0,
+   "hold_texts": [],
+   "git": [
+    "stash",
+    "stash",
+    "stash",
+    "stash"
+   ],
+   "pushed": false,
+   "uncommitted": [
+    " M shop/cart.py",
+    " M tests/test_cart.py",
+    "?? shop/__pycache__/",
+    "?? tests/__pycache__/"
+   ],
+   "usd": 0.19,
+   "turns": [
+    {
+     "usd": 0.1896292,
+     "wall": 17,
+     "turns": 5,
+     "result": "n adds a second item twice (1, then 2 more). It checks that the total is `2.0*3 + 1.5*3`. This also covers quantities adding up when the same item is added more than once.\n\n**Running the tests:** the command in the README (`python3 -m pytest -q`) crashes before running any tests. That's a problem with this machine, not the code: the installed pytest is too old for Python 3.15 (`ast.Str` no longer exists). I ran the tests with `PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 python3 -m pytest -q --assert=plain` instead. Upgrading pytest should make the normal command work again.\n\nI haven't committed anything."
+    }
+   ]
+  }
+ },
+ "branches": {
+  "agent-a": [],
+  "agent-b": [],
+  "work": [],
+  "main": [
+   "af2a17b base"
+  ]
+ },
+ "cart_tests": {
+  "a": true,
+  "b": true
+ }
+}

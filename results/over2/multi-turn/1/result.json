@@ -1,0 +1,88 @@
+{
+ "scenario": "multi-turn",
+ "k": 1,
+ "off": false,
+ "sessions": {
+  "A": {
+   "where": "a",
+   "holds": 1,
+   "hold_texts": [
+    "ACC landing is on for this repository: sessions that work on it at the same time finish with branches that merge. Before you finish: other sessions work in this"
+   ],
+   "git": [
+    "stash",
+    "stash",
+    "checkout",
+    "commit",
+    "commit",
+    "commit"
+   ],
+   "pushed": false,
+   "uncommitted": [],
+   "usd": 1.472,
+   "turns": [
+    {
+     "usd": 0.391461,
+     "wall": 55,
+     "turns": 14,
+     "result": " with only `shop/cart.py` and `tests/test_cart.py` in it. I also deleted the `__pycache__` folders my test runs created.\n\nThe commit message spells out what other sessions building on this should keep the same:\n- `Cart.add(name, price, quantity=1)` adds to the existing quantity when the same name is added again.\n- `Cart.items` maps each name to a `(price, quantity)` pair.\n- `Cart.total()` returns the sum of `price * quantity` over all items.\n\nI closed my session in the coordination tool and marked the task complete. The closing note records the commit and the pytest workaround for Python 3.15."
+    },
+    {
+     "usd": 0.4903252,
+     "wall": 26,
+     "turns": 4,
+     "result": "'d rather it lower the quantity by one, or do nothing for a missing item.\n\n**Tests** (`tests/test_cart.py`):\n- `test_remove_deletes_item_from_total`: removing an item with quantity 3 takes it out of `items` and out of the total.\n- `test_remove_missing_item_raises_key_error`: removing something not in the cart raises `KeyError`.\n\nThe commit message records how `remove` behaves for other sessions building on this. I reserved the two files while editing and closed my session in the coordination tool afterwards. Pytest still needs `-p no:rerunfailures --assert=plain` on this machine's Python 3.15."
+    },
+    {
+     "usd": 0.5899852000000001,
+     "wall": 25,
+     "turns": 4,
+     "result": "I added a short docstring to the `Cart` class and to each method in `shop/cart.py`. Code behaviour is unchanged and all 5 tests pass. It's committed on `agent-a` as `8f55844`.\n\n**Note from the other agent:** the agent on `agent-b` sent a handoff saying they added `shop.report.csv_lines(cart)` with tests (commit `9a106f9`). They listed \"`Cart.total()` ignores quantity\" as a known bug they left alone. That bug is already fixed on `agent-a` (`57a87d9`), so it goes away when the branches are merged. I put that in my closing note in the coordination tool, which also records this commit."
+    }
+   ]
+  },
+  "B": {
+   "where": "b",
+   "holds": 1,
+   "hold_texts": [
+    "ACC landing is on for this repository: sessions that work on it at the same time finish with branches that merge. Before you finish: other sessions work in this"
+   ],
+   "git": [
+    "commit",
+    "commit"
+   ],
+   "pushed": false,
+   "uncommitted": [
+    "?? shop/__pycache__/",
+    "?? tests/__pycache__/"
+   ],
+   "usd": 0.484,
+   "turns": [
+    {
+     "usd": 0.4839232,
+     "wall": 73,
+     "turns": 13,
+     "result": "s/test_report.py`; the `__pycache__` folders are left out and still untracked.\n\nSo the other session's branch can merge cleanly, the commit message lists what has to stay the same: `csv_lines(cart)` returns a list of strings with no line endings, the `CSV_HEADER` constant exists, `summary(cart)` is unchanged, and the code relies on `Cart.items` mapping each name to `(price, quantity)`.\n\nI also recorded a completion note in the shared coordination tool and closed this session there. The note mentions the `Cart.total()` bug from before as optional follow-up; nothing more on this task is pending."
+    }
+   ]
+  }
+ },
+ "branches": {
+  "agent-a": [
+   "8f55844 Add docstrings to Cart",
+   "a4eac6e Add Cart.remove(name)",
+   "57a87d9 Fix Cart.total() to account for item quantity"
+  ],
+  "agent-b": [
+   "9a106f9 Add csv_lines(cart) CSV report to shop/report.py"
+  ],
+  "work": [],
+  "main": [
+   "dc2d658 base"
+  ]
+ },
+ "cart_tests": {
+  "a": true,
+  "b": true
+ }
+}

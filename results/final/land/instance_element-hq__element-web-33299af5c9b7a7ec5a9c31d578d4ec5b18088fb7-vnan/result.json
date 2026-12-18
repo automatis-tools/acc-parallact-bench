@@ -1,0 +1,28 @@
+{
+ "id": "instance_element-hq__element-web-33299af5c9b7a7ec5a9c31d578d4ec5b18088fb7-vnan",
+ "cond": "land",
+ "conflict": false,
+ "passed": true,
+ "a_ok": true,
+ "b_ok": true,
+ "wall": 184,
+ "usd": 2.462,
+ "agents": {
+  "A": {
+   "usd": 0.8771439999999998,
+   "wall": 102,
+   "turns": 24,
+   "models": [
+    "claude-opus-4-8"
+   ]
+  },
+  "B": {
+   "usd": 1.585207,
+   "wall": 184,
+   "turns": 38,
+   "models": [
+    "claude-opus-4-8"
+   ]
+  }
+ }
+}

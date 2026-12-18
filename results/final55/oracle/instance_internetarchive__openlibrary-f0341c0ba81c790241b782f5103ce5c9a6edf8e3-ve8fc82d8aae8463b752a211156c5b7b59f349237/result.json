@@ -1,0 +1,20 @@
+{
+ "id": "instance_internetarchive__openlibrary-f0341c0ba81c790241b782f5103ce5c9a6edf8e3-ve8fc82d8aae8463b752a211156c5b7b59f349237",
+ "cond": "oracle",
+ "conflict": false,
+ "passed": true,
+ "a_ok": true,
+ "b_ok": true,
+ "wall": 104,
+ "usd": 0.773,
+ "agents": {
+  "A": {
+   "usd": 0.7727108,
+   "wall": 104,
+   "turns": 14,
+   "models": [
+    "claude-opus-5-5"
+   ]
+  }
+ }
+}

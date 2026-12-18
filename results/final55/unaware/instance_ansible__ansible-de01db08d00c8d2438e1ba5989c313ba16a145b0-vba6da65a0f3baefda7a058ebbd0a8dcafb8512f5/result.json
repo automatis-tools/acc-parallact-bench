@@ -1,0 +1,28 @@
+{
+ "id": "instance_ansible__ansible-de01db08d00c8d2438e1ba5989c313ba16a145b0-vba6da65a0f3baefda7a058ebbd0a8dcafb8512f5",
+ "cond": "unaware",
+ "conflict": true,
+ "passed": false,
+ "a_ok": false,
+ "b_ok": false,
+ "wall": 99,
+ "usd": 0.996,
+ "agents": {
+  "A": {
+   "usd": 0.6383338000000001,
+   "wall": 99,
+   "turns": 10,
+   "models": [
+    "claude-opus-5-5"
+   ]
+  },
+  "B": {
+   "usd": 0.35745840000000006,
+   "wall": 46,
+   "turns": 7,
+   "models": [
+    "claude-opus-5-5"
+   ]
+  }
+ }
+}

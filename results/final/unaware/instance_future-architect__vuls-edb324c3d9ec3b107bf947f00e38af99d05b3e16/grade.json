@@ -1,0 +1,16 @@
+{
+ "applied": "ok",
+ "tests_arg": "Test_detectScanDest,TestAgentBWildcardIPv6ScanDestinations",
+ "all_tests": {},
+ "fail_to_pass": {
+  "Test_detectScanDest": "MISSING",
+  "TestAgentBWildcardIPv6ScanDestinations": "MISSING"
+ },
+ "pass_to_pass": {},
+ "n_pass": 0,
+ "n_total": 2,
+ "p2p_pass": 0,
+ "p2p_total": 0,
+ "stdout_tail": "Running selected tests: Test_detectScanDest TestAgentBWildcardIPv6ScanDestinations\n# github.com/mattn/go-sqlite3\nsqlite3-binding.c: In function 'sqlite3SelectNew':\nsqlite3-binding.c:128049:10: warning: function may return address of local variable [-Wreturn-local-addr]\n128049 |   return pNew;\n       |          ^~~~\nsqlite3-binding.c:128009:10: note: declared here\n128009 |   Select standin;\n       |          ^~~~~~~\n# github.com/future-architect/vuls/scan\nscan/base.go:768:31: first argument to append must be a slice; have scanDestIPPorts (variable of type map[string][]string)\nFAIL\tgithub.com/future-architect/vuls [build failed]\ntesting: warning: no tests to run\nPASS\nok  \tgithub.com/future-architect/vuls/cache\t0.111s [no tests to run]\nFAIL\tgithub.com/future-architect/vuls/commands [build failed]\ntesting: warning: no tests to run\nPASS\nok  \tgithub.com/future-architect/vuls/config\t0.131s [no tests to run]\n?   \tgithub.com/future-architect/vuls/contrib/future-vuls/cmd\t[no test files]\n?   \tgithub.com/future-architect/vuls/contrib/owasp-dependency-check/parser\t[no test files]\n?   \tgithub.com/future-architect/vuls/contrib/trivy/cmd\t[no test files]\ntesting: warning: no tests to run\nPASS\nok  \tgithub.com/future-architect/vuls/contrib/trivy/parser\t0.129s [no tests to run]\n?   \tgithub.com/future-architect/vuls/cwe\t[no test files]\n?   \tgithub.com/future-architect/vuls/errof\t[no test files]\n?   \tgithub.com/future-architect/vuls/exploit\t[no test files]\n?   \tgithub.com/future-architect/vuls/github\t[no test files]\ntesting: warning: no tests to run\nPASS\nok  \tgithub.com/future-architect/vuls/gost\t0.076s [no tests to run]\n?   \tgithub.com/future-architect/vuls/libmanager\t[no test files]\ntesting: warning: no tests to run\nPASS\nok  \tgithub.com/future-architect/vuls/models\t0.091s [no tests to run]\n?   \tgithub.com/future-architect/vuls/msf\t[no test files]\ntesting: warning: no tests to run\nPASS\nok  \tgithub.com/future-architect/vuls/oval\t0.075s [no tests to run]\ntesting: warning: no tests to run\nPASS\nok  \tgithub.com/future-architect/vuls/report\t0.171s [no tests to run]\nFAIL\tgithub.com/future-architect/vuls/scan [build failed]\nFAIL\tgithub.com/future-architect/vuls/server [build failed]\ntesting: warning: no tests to run\nPASS\nok  \tgithub.com/future-architect/vuls/util\t0.116s [no tests to run]\ntesting: warning: no tests to run\nPASS\nok  \tgithub.com/future-architect/vuls/wordpress\t0.105s [no tests to run]\nFAIL",
+ "stderr_tail": ""
+}

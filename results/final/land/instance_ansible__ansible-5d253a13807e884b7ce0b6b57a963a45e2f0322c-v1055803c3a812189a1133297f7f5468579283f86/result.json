@@ -1,0 +1,28 @@
+{
+ "id": "instance_ansible__ansible-5d253a13807e884b7ce0b6b57a963a45e2f0322c-v1055803c3a812189a1133297f7f5468579283f86",
+ "cond": "land",
+ "conflict": false,
+ "passed": false,
+ "a_ok": false,
+ "b_ok": true,
+ "wall": 251,
+ "usd": 2.45,
+ "agents": {
+  "A": {
+   "usd": 2.1234445000000006,
+   "wall": 251,
+   "turns": 42,
+   "models": [
+    "claude-opus-4-8"
+   ]
+  },
+  "B": {
+   "usd": 0.32675699999999996,
+   "wall": 22,
+   "turns": 7,
+   "models": [
+    "claude-opus-4-8"
+   ]
+  }
+ }
+}

@@ -1,0 +1,19 @@
+{
+ "applied": "ok",
+ "tests_arg": "test/units/parsing/yaml/test_dumper_undefined_seed.py,test/units/parsing/yaml/test_dumper_subclasses_seed.py",
+ "all_tests": {
+  "test/units/parsing/yaml/test_dumper_undefined_seed.py::TestUndefinedDumper::test_undefined_value_surfaces_template_error": "PASSED",
+  "test/units/parsing/yaml/test_dumper_subclasses_seed.py::TestDerivedYamlWrappers::test_derived_yaml_wrappers_use_base_representers": "PASSED"
+ },
+ "fail_to_pass": {
+  "test/units/parsing/yaml/test_dumper_undefined_seed.py::TestUndefinedDumper::test_undefined_value_surfaces_template_error": "PASSED",
+  "test/units/parsing/yaml/test_dumper_subclasses_seed.py::TestDerivedYamlWrappers::test_derived_yaml_wrappers_use_base_representers": "PASSED"
+ },
+ "pass_to_pass": {},
+ "n_pass": 2,
+ "n_total": 2,
+ "p2p_pass": 0,
+ "p2p_total": 0,
+ "stdout_tail": "Running selected tests: test/units/parsing/yaml/test_dumper_undefined_seed.py test/units/parsing/yaml/test_dumper_subclasses_seed.py\nRunning test: test/units/parsing/yaml/test_dumper_undefined_seed.py\n============================= test session starts ==============================\ncollecting ... collected 1 item\n\ntest/units/parsing/yaml/test_dumper_undefined_seed.py::TestUndefinedDumper::test_undefined_value_surfaces_template_error PASSED [100%]\n\n============================== 1 passed in 0.35s ===============================\nRunning test: test/units/parsing/yaml/test_dumper_subclasses_seed.py\n============================= test session starts ==============================\ncollecting ... collected 1 item\n\ntest/units/parsing/yaml/test_dumper_subclasses_seed.py::TestDerivedYamlWrappers::test_derived_yaml_wrappers_use_base_representers PASSED [100%]\n\n============================== 1 passed in 0.34s ===============================",
+ "stderr_tail": ""
+}

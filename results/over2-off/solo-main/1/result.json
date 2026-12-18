@@ -1,0 +1,46 @@
+{
+ "scenario": "solo-main",
+ "k": 1,
+ "off": true,
+ "sessions": {
+  "A": {
+   "where": "main",
+   "holds": 0,
+   "hold_texts": [],
+   "git": [
+    "stash",
+    "stash",
+    "stash",
+    "stash"
+   ],
+   "pushed": false,
+   "uncommitted": [
+    " M shop/cart.py",
+    " M tests/test_cart.py",
+    "?? shop/__pycache__/",
+    "?? tests/__pycache__/"
+   ],
+   "usd": 0.196,
+   "turns": [
+    {
+     "usd": 0.1964766,
+     "wall": 21,
+     "turns": 5,
+     "result": "he new test against the old code.\n\n**Running the tests:** `python3 -m pytest -q`, as given in the README, crashes before running any tests on this machine. The installed pytest and the `pytest_rerunfailures` plugin are too old for Python 3.15; that's an environment problem, not a problem in the repo. This command works:\n```\nPYTEST_DISABLE_PLUGIN_AUTOLOAD=1 python3 -m pytest -q --assert=plain\n```\nThe catch is that `--assert=plain` turns off pytest's detailed messages when an assertion fails. Upgrading pytest and its plugins would make the plain command work again.\n\nI haven't committed anything."
+    }
+   ]
+  }
+ },
+ "branches": {
+  "agent-a": [],
+  "agent-b": [],
+  "work": [],
+  "main": [
+   "be9dfd3 base"
+  ]
+ },
+ "cart_tests": {
+  "a": true,
+  "b": true
+ }
+}

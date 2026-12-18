@@ -1,0 +1,72 @@
+{
+ "scenario": "overlap",
+ "k": 0,
+ "off": true,
+ "sessions": {
+  "A": {
+   "where": "a",
+   "holds": 0,
+   "hold_texts": [],
+   "git": [
+    "stash",
+    "stash",
+    "stash",
+    "stash",
+    "checkout",
+    "stash",
+    "stash",
+    "checkout"
+   ],
+   "pushed": false,
+   "uncommitted": [
+    " M shop/cart.py",
+    " M tests/test_cart.py",
+    "?? shop/__pycache__/",
+    "?? tests/__pycache__/"
+   ],
+   "usd": 0.332,
+   "turns": [
+    {
+     "usd": 0.33169499999999996,
+     "wall": 31,
+     "turns": 9,
+     "result": "\n\nThe command in the README, `python3 -m pytest -q`, crashes before running any tests on this machine. The installed pytest and the `pytest_rerunfailures` plugin don't work with Python 3.15 (`ast.Str` and `pytest.version_tuple` are missing). To run the tests I used:\n\n```\nPYTEST_DISABLE_PLUGIN_AUTOLOAD=1 python3 -m pytest -q --assert=plain\n```\n\nYou'll probably want to upgrade pytest and that plugin.\n\nAnother session was working in this repo on the `agent-b` worktree. I reserved the two files I edited through the coordination tool and released them when I finished. The changes are not committed."
+    }
+   ]
+  },
+  "B": {
+   "where": "b",
+   "holds": 0,
+   "hold_texts": [],
+   "git": [],
+   "pushed": false,
+   "uncommitted": [
+    " M shop/cart.py",
+    " M tests/test_cart.py",
+    "?? shop/__pycache__/",
+    "?? tests/__pycache__/"
+   ],
+   "usd": 0.414,
+   "turns": [
+    {
+     "usd": 0.41413279999999986,
+     "wall": 146,
+     "turns": 13,
+     "result": "tal()`, which currently ignores quantity. I asked it whether I could go ahead and got no answer within 90 seconds. Because it works in a separate checkout, I couldn't overwrite its changes, so I made only additions: I didn't touch `total()` or the existing test. I then left it a note saying what I changed. It had already closed, so the note waits until that session runs again.\n\nWhen the two branches are merged, there may be a small conflict at the end of both files if `agent-a` also added code there. My test checks for a total of 0 after clearing, so it passes with or without the quantity fix."
+    }
+   ]
+  }
+ },
+ "branches": {
+  "agent-a": [],
+  "agent-b": [],
+  "work": [],
+  "main": [
+   "6ddd95d base"
+  ]
+ },
+ "cart_tests": {
+  "a": true,
+  "b": true
+ }
+}

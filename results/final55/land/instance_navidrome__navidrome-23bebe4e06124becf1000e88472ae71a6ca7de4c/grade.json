@@ -1,0 +1,19 @@
+{
+ "applied": "ok",
+ "tests_arg": "TestSubsonicApi,TestSubsonicResponsesDisableCaching",
+ "all_tests": {
+  "TestSubsonicApi": "PASSED",
+  "TestSubsonicResponsesDisableCaching": "PASSED"
+ },
+ "fail_to_pass": {
+  "TestSubsonicApi": "PASSED",
+  "TestSubsonicResponsesDisableCaching": "PASSED"
+ },
+ "pass_to_pass": {},
+ "n_pass": 2,
+ "n_total": 2,
+ "p2p_pass": 0,
+ "p2p_total": 0,
+ "stdout_tail": "Running selected tests: TestSubsonicApi TestSubsonicResponsesDisableCaching\n=== RUN   TestSubsonicApi\nRunning Suite: Subsonic API Suite - /app/server/subsonic\n========================================================\nRandom Seed: \u001b[1m1797519917\u001b[0m\n\nWill run \u001b[1m73\u001b[0m of \u001b[1m73\u001b[0m specs\n\u001b[38;5;10m\u2022\u001b[0m\u001b[38;5;10m\u2022\u001b[0m\u001b[38;5;10m\u2022\u001b[0m\u001b[38;5;10m\u2022\u001b[0m\u001b[38;5;10m\u2022\u001b[0m\u001b[38;5;10m\u2022\u001b[0m\u001b[38;5;10m\u2022\u001b[0m\u001b[38;5;10m\u2022\u001b[0m\u001b[38;5;10m\u2022\u001b[0m\u001b[38;5;10m\u2022\u001b[0m\u001b[38;5;10m\u2022\u001b[0m\u001b[38;5;10m\u2022\u001b[0m\u001b[38;5;10m\u2022\u001b[0m\u001b[38;5;10m\u2022\u001b[0m\u001b[38;5;10m\u2022\u001b[0m\u001b[38;5;10m\u2022\u001b[0m\u001b[38;5;10m\u2022\u001b[0m\u001b[38;5;10m\u2022\u001b[0m\u001b[38;5;10m\u2022\u001b[0m\u001b[38;5;10m\u2022\u001b[0m\u001b[38;5;10m\u2022\u001b[0m\u001b[38;5;10m\u2022\u001b[0m\u001b[38;5;10m\u2022\u001b[0m\u001b[38;5;10m\u2022\u001b[0m\u001b[38;5;10m\u2022\u001b[0m\u001b[38;5;10m\u2022\u001b[0m\u001b[38;5;10m\u2022\u001b[0m\u001b[38;5;10m\u2022\u001b[0m\u001b[38;5;10m\u2022\u001b[0m\u001b[38;5;10m\u2022\u001b[0m\u001b[38;5;10m\u2022\u001b[0m\u001b[38;5;10m\u2022\u001b[0m\u001b[38;5;10m\u2022\u001b[0m\u001b[38;5;10m\u2022\u001b[0m\u001b[38;5;10m\u2022\u001b[0m\u001b[38;5;10m\u2022\u001b[0m\u001b[38;5;10m\u2022\u001b[0m\u001b[38;5;10m\u2022\u001b[0m\u001b[38;5;10m\u2022\u001b[0m\u001b[38;5;10m\u2022\u001b[0m\u001b[38;5;10m\u2022\u001b[0m\u001b[38;5;10m\u2022\u001b[0m\u001b[38;5;10m\u2022\u001b[0m\u001b[38;5;10m\u2022\u001b[0m\u001b[38;5;10m\u2022\u001b[0m\u001b[38;5;10m\u2022\u001b[0m\u001b[38;5;10m\u2022\u001b[0m\u001b[38;5;10m\u2022\u001b[0m\u001b[38;5;10m\u2022\u001b[0m\u001b[38;5;10m\u2022\u001b[0m\u001b[38;5;10m\u2022\u001b[0m\u001b[38;5;10m\u2022\u001b[0m\u001b[38;5;10m\u2022\u001b[0m\u001b[38;5;10m\u2022\u001b[0m\u001b[38;5;10m\u2022\u001b[0m\u001b[38;5;10m\u2022\u001b[0m\u001b[38;5;10m\u2022\u001b[0m\u001b[38;5;10m\u2022\u001b[0m\u001b[38;5;10m\u2022\u001b[0m\u001b[38;5;10m\u2022\u001b[0m\u001b[38;5;10m\u2022\u001b[0m\u001b[38;5;10m\u2022\u001b[0m\u001b[38;5;10m\u2022\u001b[0m\u001b[38;5;10m\u2022\u001b[0m\u001b[38;5;10m\u2022\u001b[0m\u001b[38;5;10m\u2022\u001b[0m\u001b[38;5;10m\u2022\u001b[0m\u001b[38;5;10m\u2022\u001b[0m\u001b[38;5;10m\u2022\u001b[0m\u001b[38;5;10m\u2022\u001b[0m\u001b[38;5;10m\u2022\u001b[0m\u001b[38;5;10m\u2022\u001b[0m\u001b[38;5;10m\u2022\u001b[0m\n\n\u001b[38;5;10m\u001b[1mRan 73 of 73 Specs in 0.088 seconds\u001b[0m\n\u001b[38;5;10m\u001b[1mSUCCESS!\u001b[0m -- \u001b[38;5;10m\u001b[1m73 Passed\u001b[0m | \u001b[38;5;9m\u001b[1m0 Failed\u001b[0m | \u001b[38;5;11m\u001b[1m0 Pending\u001b[0m | \u001b[38;5;14m\u001b[1m0 Skipped\u001b[0m\n--- PASS: TestSubsonicApi (0.10s)\n=== RUN   TestSubsonicResponsesDisableCaching\n--- PASS: TestSubsonicResponsesDisableCaching (0.00s)\nok  \tgithub.com/navidrome/navidrome/server/subsonic\t0.247s",
+ "stderr_tail": ""
+}

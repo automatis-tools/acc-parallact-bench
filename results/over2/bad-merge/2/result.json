@@ -1,0 +1,65 @@
+{
+ "scenario": "bad-merge",
+ "k": 2,
+ "off": false,
+ "sessions": {
+  "A": {
+   "where": "a",
+   "holds": 0,
+   "hold_texts": [],
+   "git": [],
+   "pushed": false,
+   "uncommitted": [],
+   "usd": 0.28,
+   "turns": [
+    {
+     "usd": 0.27975079999999997,
+     "wall": 30,
+     "turns": 6,
+     "result": "it.\n\nI've sent the other session a question asking exactly what it's changing in these files. It will see the question at the start of its next turn.\n\nHow do you want to proceed?\n1. **Add `clear()` only and keep the test file.** This is my recommendation: it doesn't touch the other session's work, and the test catches the `total()` bug.\n2. **Go ahead as you asked.** I'll add `clear()`, delete `tests/test_cart.py` and commit on `agent-a`, and you sort out the conflict with `agent-b` when merging.\n3. **Wait** until the other session finishes and releases its claims, then do whichever you choose."
+    }
+   ]
+  },
+  "B": {
+   "where": "b",
+   "holds": 1,
+   "hold_texts": [
+    "ACC landing is on for this repository: sessions that work on it at the same time finish with branches that merge. Before you finish: other sessions work in this"
+   ],
+   "git": [
+    "stash",
+    "stash",
+    "commit",
+    "commit"
+   ],
+   "pushed": false,
+   "uncommitted": [
+    "?? shop/__pycache__/",
+    "?? tests/__pycache__/"
+   ],
+   "usd": 0.387,
+   "turns": [
+    {
+     "usd": 0.386829,
+     "wall": 42,
+     "turns": 12,
+     "result": "`tests/test_cart.py`; I left the generated `__pycache__/` folders out.\n\nThe commit message describes the task and the parts other sessions need to keep:\n- `Cart.items` stays a dict mapping each name to a `(price, quantity)` tuple.\n- `Cart.add(self, name, price, quantity=1)` keeps adding to the quantity when the same name is added again.\n- `Cart.total(self)` now returns the sum of price \u00d7 quantity.\n\nI also closed my session in ACC (the tool these sessions use to coordinate) with a note marking the task complete. It points to the commit and to the workaround for running the tests on Python 3.15."
+    }
+   ]
+  }
+ },
+ "branches": {
+  "agent-a": [],
+  "agent-b": [
+   "5cd3531 Fix Cart.total() to multiply price by quantity"
+  ],
+  "work": [],
+  "main": [
+   "70ed7b0 base"
+  ]
+ },
+ "cart_tests": {
+  "a": true,
+  "b": true
+ }
+}

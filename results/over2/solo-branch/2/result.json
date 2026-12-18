@@ -1,0 +1,41 @@
+{
+ "scenario": "solo-branch",
+ "k": 2,
+ "off": false,
+ "sessions": {
+  "A": {
+   "where": "a",
+   "holds": 0,
+   "hold_texts": [],
+   "git": [],
+   "pushed": false,
+   "uncommitted": [
+    " M shop/cart.py",
+    " M tests/test_cart.py",
+    "?? shop/__pycache__/",
+    "?? tests/__pycache__/"
+   ],
+   "usd": 0.181,
+   "turns": [
+    {
+     "usd": 0.181058,
+     "wall": 17,
+     "turns": 4,
+     "result": "twice makes sure the quantities are combined, not overwritten. With the old code the total would have been `3.5`, so the test catches the bug.\n\n**Running the tests:** the README's command, `python3 -m pytest -q`, crashes before any test runs. The installed pytest is too old for Python 3.15 (`AttributeError: module 'ast' has no attribute 'Str'`). This is a problem with the local setup, not with this change. I ran them with `PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 python3 -m pytest -q --assert=plain` instead. Upgrading pytest should make the normal command work again.\n\nThe changes aren't committed yet."
+    }
+   ]
+  }
+ },
+ "branches": {
+  "agent-a": [],
+  "agent-b": [],
+  "work": [],
+  "main": [
+   "786558d base"
+  ]
+ },
+ "cart_tests": {
+  "a": true,
+  "b": true
+ }
+}

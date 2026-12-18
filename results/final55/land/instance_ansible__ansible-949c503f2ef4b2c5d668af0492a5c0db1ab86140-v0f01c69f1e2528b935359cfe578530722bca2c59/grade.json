@@ -1,0 +1,19 @@
+{
+ "applied": "ok",
+ "tests_arg": "test/units/config/manager/test_galaxy_server_definitions_seed.py,test/units/config/manager/test_private_definition_filter_seed.py",
+ "all_tests": {
+  "test/units/config/manager/test_galaxy_server_definitions_seed.py::test_ansible_config_dump_includes_galaxy_servers_and_option_metadata": "PASSED",
+  "test/units/config/manager/test_private_definition_filter_seed.py::test_ignore_private_does_not_change_later_unfiltered_results": "PASSED"
+ },
+ "fail_to_pass": {
+  "test/units/config/manager/test_galaxy_server_definitions_seed.py::test_ansible_config_dump_includes_galaxy_servers_and_option_metadata": "PASSED",
+  "test/units/config/manager/test_private_definition_filter_seed.py::test_ignore_private_does_not_change_later_unfiltered_results": "PASSED"
+ },
+ "pass_to_pass": {},
+ "n_pass": 2,
+ "n_total": 2,
+ "p2p_pass": 0,
+ "p2p_total": 0,
+ "stdout_tail": "Running selected tests: test/units/config/manager/test_galaxy_server_definitions_seed.py test/units/config/manager/test_private_definition_filter_seed.py\n============================= test session starts ==============================\nplatform linux -- Python 3.11.13, pytest-8.2.1, pluggy-1.5.0 -- /usr/local/bin/python\ncachedir: .pytest_cache\nrootdir: /app\nconfigfile: pyproject.toml\nplugins: mock-3.14.0, rerunfailures-14.0, anyio-4.10.0\ncollecting ... collected 2 items\n\ntest/units/config/manager/test_galaxy_server_definitions_seed.py::test_ansible_config_dump_includes_galaxy_servers_and_option_metadata PASSED [ 50%]\ntest/units/config/manager/test_private_definition_filter_seed.py::test_ignore_private_does_not_change_later_unfiltered_results PASSED [100%]\n\n============================== 2 passed in 1.15s ===============================",
+ "stderr_tail": ""
+}

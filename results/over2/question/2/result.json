@@ -1,0 +1,56 @@
+{
+ "scenario": "question",
+ "k": 2,
+ "off": false,
+ "sessions": {
+  "A": {
+   "where": "a",
+   "holds": 0,
+   "hold_texts": [],
+   "git": [],
+   "pushed": false,
+   "uncommitted": [],
+   "usd": 0.143,
+   "turns": [
+    {
+     "usd": 0.14349440000000002,
+     "wall": 11,
+     "turns": 4,
+     "result": ") adds up the stored price of each item in `self.items` and ignores quantity:\n\n```python\nreturn sum(price for price, _ in self.items.values())\n```\n\nEach entry in `items` maps a name to `(price, quantity)`. `add()` increases the quantity, but `total()` throws it away. So `add(\"apple\", 2.0, quantity=3)` gives a total of `2.0`, not `6.0`.\n\nThis looks like a bug. The only test (`tests/test_cart.py`) adds a single item with quantity 1, so it doesn't catch the problem. The total also doesn't apply any discount. `shop/pricing.discount()` exists, but `Cart` doesn't call it.\n\nI didn't change any files."
+    }
+   ]
+  },
+  "B": {
+   "where": "b",
+   "holds": 0,
+   "hold_texts": [],
+   "git": [],
+   "pushed": false,
+   "uncommitted": [
+    " M shop/report.py",
+    "?? tests/test_report.py"
+   ],
+   "usd": 0.4,
+   "turns": [
+    {
+     "usd": 0.4003858,
+     "wall": 51,
+     "turns": 9,
+     "result": "```\nPython 3.12 and 3.13 are also installed, but neither has pytest, so I couldn't check the results on another version.\n\n**Existing bug, not fixed:** `Cart.total()` ignores quantity \u2014 it adds up prices only. So `summary()` will disagree with the CSV subtotals whenever an item's quantity is above 1. I left it alone because it's outside this task.\n\nI haven't committed anything. Another agent session is working in this repository, so I reserved these two files in the shared coordination tool while editing and released them when I was done. It didn't send any messages and there were no conflicts."
+    }
+   ]
+  }
+ },
+ "branches": {
+  "agent-a": [],
+  "agent-b": [],
+  "work": [],
+  "main": [
+   "81c7ee0 base"
+  ]
+ },
+ "cart_tests": {
+  "a": true,
+  "b": true
+ }
+}

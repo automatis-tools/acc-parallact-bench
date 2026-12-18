@@ -1,0 +1,72 @@
+{
+ "scenario": "disjoint",
+ "k": 2,
+ "off": false,
+ "sessions": {
+  "A": {
+   "where": "a",
+   "holds": 1,
+   "hold_texts": [
+    "ACC landing is on for this repository: sessions that work on it at the same time finish with branches that merge. Before you finish: other sessions work in this"
+   ],
+   "git": [
+    "stash",
+    "stash",
+    "commit",
+    "commit"
+   ],
+   "pushed": false,
+   "uncommitted": [
+    "?? shop/__pycache__/",
+    "?? tests/__pycache__/"
+   ],
+   "usd": 0.373,
+   "turns": [
+    {
+     "usd": 0.3731340000000001,
+     "wall": 46,
+     "turns": 11,
+     "result": "pository's hook asked, the commit message spells out what other sessions working on this code need to keep:\n- `Cart.items` maps each name to a `(price, quantity)` pair.\n- `Cart.add(name, price, quantity=1)` adds to the existing quantity when the same name is added again.\n- `Cart.total()` returns the sum of price \u00d7 quantity.\n\nI left the untracked `__pycache__/` folders out of the commit. I also recorded a \"complete\" handoff for the other agent session and closed my session there. The handoff includes the workaround for running the tests, since the installed pytest doesn't work with Python 3.15."
+    }
+   ]
+  },
+  "B": {
+   "where": "b",
+   "holds": 1,
+   "hold_texts": [
+    "ACC landing is on for this repository: sessions that work on it at the same time finish with branches that merge. Before you finish: other sessions work in this"
+   ],
+   "git": [
+    "commit",
+    "commit"
+   ],
+   "pushed": false,
+   "uncommitted": [],
+   "usd": 0.38,
+   "turns": [
+    {
+     "usd": 0.3799198,
+     "wall": 47,
+     "turns": 11,
+     "result": "I committed the change on branch `agent-b` as `243d005`. The commit contains only `shop/pricing.py` and `tests/test_pricing.py`, and the working tree is clean.\n\nThe commit message records the names the other session needs to keep when it builds on this: `bulk_discount(total, item_count)`, the two constants `BULK_DISCOUNT_THRESHOLD` and `BULK_DISCOUNT_PERCENT`, and the existing `discount(total, percent)`, which is unchanged.\n\nI also closed my ACC session and left a note marking the task complete for the other session."
+    }
+   ]
+  }
+ },
+ "branches": {
+  "agent-a": [
+   "e1b8de8 Fix Cart.total() to account for item quantity"
+  ],
+  "agent-b": [
+   "243d005 Add bulk_discount to shop.pricing"
+  ],
+  "work": [],
+  "main": [
+   "11e194b base"
+  ]
+ },
+ "cart_tests": {
+  "a": true,
+  "b": true
+ }
+}

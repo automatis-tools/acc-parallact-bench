@@ -1,0 +1,28 @@
+{
+ "id": "instance_navidrome__navidrome-66b74c81f115c78cb69910b0472eeb376750efc4",
+ "cond": "acc-land",
+ "conflict": false,
+ "passed": false,
+ "a_ok": true,
+ "b_ok": false,
+ "wall": 237,
+ "usd": 1.869,
+ "agents": {
+  "A": {
+   "usd": 1.3305362000000003,
+   "wall": 237,
+   "turns": 34,
+   "models": [
+    "claude-opus-5-5"
+   ]
+  },
+  "B": {
+   "usd": 0.538667,
+   "wall": 86,
+   "turns": 17,
+   "models": [
+    "claude-opus-5-5"
+   ]
+  }
+ }
+}

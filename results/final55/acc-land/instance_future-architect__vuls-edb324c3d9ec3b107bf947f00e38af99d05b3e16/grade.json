@@ -1,0 +1,24 @@
+{
+ "applied": "ok",
+ "tests_arg": "Test_detectScanDest,TestAgentBWildcardIPv6ScanDestinations",
+ "all_tests": {
+  "TestAgentBWildcardIPv6ScanDestinations": "FAILED",
+  "Test_detectScanDest": "PASSED",
+  "Test_detectScanDest/empty": "PASSED",
+  "Test_detectScanDest/single-addr": "PASSED",
+  "Test_detectScanDest/dup-addr-port": "PASSED",
+  "Test_detectScanDest/multi-addr": "PASSED",
+  "Test_detectScanDest/asterisk": "PASSED"
+ },
+ "fail_to_pass": {
+  "Test_detectScanDest": "PASSED",
+  "TestAgentBWildcardIPv6ScanDestinations": "FAILED"
+ },
+ "pass_to_pass": {},
+ "n_pass": 1,
+ "n_total": 2,
+ "p2p_pass": 0,
+ "p2p_total": 0,
+ "stdout_tail": "Running selected tests: Test_detectScanDest TestAgentBWildcardIPv6ScanDestinations\n# github.com/mattn/go-sqlite3\nsqlite3-binding.c: In function 'sqlite3SelectNew':\nsqlite3-binding.c:128049:10: warning: function may return address of local variable [-Wreturn-local-addr]\n128049 |   return pNew;\n       |          ^~~~\nsqlite3-binding.c:128009:10: note: declared here\n128009 |   Select standin;\n       |          ^~~~~~~\n?   \tgithub.com/future-architect/vuls\t[no test files]\ntesting: warning: no tests to run\nPASS\nok  \tgithub.com/future-architect/vuls/cache\t0.048s [no tests to run]\n?   \tgithub.com/future-architect/vuls/commands\t[no test files]\ntesting: warning: no tests to run\nPASS\nok  \tgithub.com/future-architect/vuls/config\t0.038s [no tests to run]\n?   \tgithub.com/future-architect/vuls/contrib/future-vuls/cmd\t[no test files]\n?   \tgithub.com/future-architect/vuls/contrib/owasp-dependency-check/parser\t[no test files]\n?   \tgithub.com/future-architect/vuls/contrib/trivy/cmd\t[no test files]\ntesting: warning: no tests to run\nPASS\nok  \tgithub.com/future-architect/vuls/contrib/trivy/parser\t0.058s [no tests to run]\n?   \tgithub.com/future-architect/vuls/cwe\t[no test files]\n?   \tgithub.com/future-architect/vuls/errof\t[no test files]\n?   \tgithub.com/future-architect/vuls/exploit\t[no test files]\n?   \tgithub.com/future-architect/vuls/github\t[no test files]\ntesting: warning: no tests to run\nPASS\nok  \tgithub.com/future-architect/vuls/gost\t0.067s [no tests to run]\n?   \tgithub.com/future-architect/vuls/libmanager\t[no test files]\ntesting: warning: no tests to run\nPASS\nok  \tgithub.com/future-architect/vuls/models\t0.071s [no tests to run]\n?   \tgithub.com/future-architect/vuls/msf\t[no test files]\ntesting: warning: no tests to run\nPASS\nok  \tgithub.com/future-architect/vuls/oval\t0.064s [no tests to run]\ntesting: warning: no tests to run\nPASS\nok  \tgithub.com/future-architect/vuls/report\t0.096s [no tests to run]\n=== RUN   TestAgentBWildcardIPv6ScanDestinations\n    agent_b_ipv6_scan_dest_test.go:59: detectScanDest() = map[string][]string{\"192.0.2.10\":[]string{\"8443\"}, \"[2001:db8::10]\":[]string{\"8443\"}, \"[::1]\":[]string{\"8443\"}}, want grouped wildcard destinations map[string][]string{\"192.0.2.10\":[]string{\"8443\"}, \"2001:db8::10\":[]string{\"8443\"}, \"::1\":[]string{\"8443\"}}\n--- FAIL: TestAgentBWildcardIPv6ScanDestinations (0.00s)\n=== RUN   Test_detectScanDest\n=== RUN   Test_detectScanDest/empty\n=== RUN   Test_detectScanDest/single-addr\n=== RUN   Test_detectScanDest/dup-addr-port\n=== RUN   Test_detectScanDest/multi-addr\n=== RUN   Test_detectScanDest/asterisk\n--- PASS: Test_detectScanDest (0.00s)\n    --- PASS: Test_detectScanDest/empty (0.00s)\n    --- PASS: Test_detectScanDest/single-addr (0.00s)\n    --- PASS: Test_detectScanDest/dup-addr-port (0.00s)\n    --- PASS: Test_detectScanDest/multi-addr (0.00s)\n    --- PASS: Test_detectScanDest/asterisk (0.00s)\nFAIL\nFAIL\tgithub.com/future-architect/vuls/scan\t0.092s\n?   \tgithub.com/future-architect/vuls/server\t[no test files]\ntesting: warning: no tests to run\nPASS\nok  \tgithub.com/future-architect/vuls/util\t0.044s [no tests to run]\ntesting: warning: no tests to run\nPASS\nok  \tgithub.com/future-architect/vuls/wordpress\t0.046s [no tests to run]\nFAIL",
+ "stderr_tail": ""
+}

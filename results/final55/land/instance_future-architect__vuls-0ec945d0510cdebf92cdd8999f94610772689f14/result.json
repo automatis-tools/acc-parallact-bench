@@ -1,0 +1,28 @@
+{
+ "id": "instance_future-architect__vuls-0ec945d0510cdebf92cdd8999f94610772689f14",
+ "cond": "land",
+ "conflict": false,
+ "passed": true,
+ "a_ok": true,
+ "b_ok": true,
+ "wall": 162,
+ "usd": 1.061,
+ "agents": {
+  "A": {
+   "usd": 0.7354700000000001,
+   "wall": 162,
+   "turns": 11,
+   "models": [
+    "claude-opus-5-5"
+   ]
+  },
+  "B": {
+   "usd": 0.325171,
+   "wall": 33,
+   "turns": 7,
+   "models": [
+    "claude-opus-5-5"
+   ]
+  }
+ }
+}

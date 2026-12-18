@@ -1,0 +1,22 @@
+# The ParallACT code and data: clone it yourself (see README), it is not ours to publish.
+vendor/
+work/
+logs/
+__pycache__/
+.DS_Store
+# Only the three final runs are published, and only their summaries and grading.
+results/*
+!results/final/
+!results/final55/
+!results/final55-default/
+!results/over2/
+!results/over2-off/
+results/over2*/**/*
+!results/over2*/**/
+!results/over2*/**/result.json
+results/final*/**/*
+!results/final*/**/
+!results/final*/**/result.json
+!results/final*/**/grade.json
+!results/final*/**/solo.json
+!results/final*/invalid.jsonl

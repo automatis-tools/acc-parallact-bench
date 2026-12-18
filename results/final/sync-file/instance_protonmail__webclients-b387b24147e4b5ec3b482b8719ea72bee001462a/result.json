@@ -1,0 +1,28 @@
+{
+ "id": "instance_protonmail__webclients-b387b24147e4b5ec3b482b8719ea72bee001462a",
+ "cond": "sync-file",
+ "conflict": false,
+ "passed": true,
+ "a_ok": true,
+ "b_ok": true,
+ "wall": 106,
+ "usd": 1.434,
+ "agents": {
+  "A": {
+   "usd": 0.6811624999999999,
+   "wall": 91,
+   "turns": 26,
+   "models": [
+    "claude-opus-4-8"
+   ]
+  },
+  "B": {
+   "usd": 0.7526390000000001,
+   "wall": 106,
+   "turns": 15,
+   "models": [
+    "claude-opus-4-8"
+   ]
+  }
+ }
+}

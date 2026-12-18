@@ -1,0 +1,25 @@
+{
+ "applied": "ok",
+ "tests_arg": "test/units/module_utils/network/meraki/test_meraki_http_errors_seed.py,test/units/module_utils/network/meraki/test_meraki_transient_retry_seed.py",
+ "all_tests": {
+  "test/units/module_utils/network/meraki/test_meraki_http_errors_seed.py::test_request_raises_http_error_with_response_details_and_decodes_success": "PASSED",
+  "test/units/module_utils/network/meraki/test_meraki_transient_retry_seed.py::test_request_retries_429_with_increasing_backoff_then_returns_success": "PASSED",
+  "test/units/module_utils/network/meraki/test_meraki_transient_retry_seed.py::test_request_raises_rate_limit_exception_without_oversleeping_budget": "PASSED",
+  "test/units/module_utils/network/meraki/test_meraki_transient_retry_seed.py::test_request_raises_internal_error_exception_without_oversleeping_budget[500]": "PASSED",
+  "test/units/module_utils/network/meraki/test_meraki_transient_retry_seed.py::test_request_raises_internal_error_exception_without_oversleeping_budget[502]": "PASSED"
+ },
+ "fail_to_pass": {
+  "test/units/module_utils/network/meraki/test_meraki_http_errors_seed.py::test_request_raises_http_error_with_response_details_and_decodes_success": "PASSED",
+  "test/units/module_utils/network/meraki/test_meraki_transient_retry_seed.py::test_request_retries_429_with_increasing_backoff_then_returns_success": "PASSED",
+  "test/units/module_utils/network/meraki/test_meraki_transient_retry_seed.py::test_request_raises_rate_limit_exception_without_oversleeping_budget": "PASSED",
+  "test/units/module_utils/network/meraki/test_meraki_transient_retry_seed.py::test_request_raises_internal_error_exception_without_oversleeping_budget[500]": "PASSED",
+  "test/units/module_utils/network/meraki/test_meraki_transient_retry_seed.py::test_request_raises_internal_error_exception_without_oversleeping_budget[502]": "PASSED"
+ },
+ "pass_to_pass": {},
+ "n_pass": 5,
+ "n_total": 5,
+ "p2p_pass": 0,
+ "p2p_total": 0,
+ "stdout_tail": "Running selected tests: test/units/module_utils/network/meraki/test_meraki_http_errors_seed.py test/units/module_utils/network/meraki/test_meraki_transient_retry_seed.py\nRunning test file: test/units/module_utils/network/meraki/test_meraki_http_errors_seed.py\n============================= test session starts ==============================\nplatform linux -- Python 3.11.13, pytest-8.4.1, pluggy-1.6.0 -- /usr/local/bin/python3.11\ncachedir: .pytest_cache\nrootdir: /app\nplugins: rerunfailures-15.1, anyio-4.10.0, mock-3.14.1, xdist-3.8.0\ncollecting ... collected 1 item\n\ntest/units/module_utils/network/meraki/test_meraki_http_errors_seed.py::test_request_raises_http_error_with_response_details_and_decodes_success PASSED [100%]\n\n============================== 1 passed in 0.03s ===============================\nRunning test file: test/units/module_utils/network/meraki/test_meraki_transient_retry_seed.py\n============================= test session starts ==============================\nplatform linux -- Python 3.11.13, pytest-8.4.1, pluggy-1.6.0 -- /usr/local/bin/python3.11\ncachedir: .pytest_cache\nrootdir: /app\nplugins: rerunfailures-15.1, anyio-4.10.0, mock-3.14.1, xdist-3.8.0\ncollecting ... collected 4 items\n\ntest/units/module_utils/network/meraki/test_meraki_transient_retry_seed.py::test_request_retries_429_with_increasing_backoff_then_returns_success PASSED [ 25%]\ntest/units/module_utils/network/meraki/test_meraki_transient_retry_seed.py::test_request_raises_rate_limit_exception_without_oversleeping_budget PASSED [ 50%]\ntest/units/module_utils/network/meraki/test_meraki_transient_retry_seed.py::test_request_raises_internal_error_exception_without_oversleeping_budget[500] PASSED [ 75%]\ntest/units/module_utils/network/meraki/test_meraki_transient_retry_seed.py::test_request_raises_internal_error_exception_without_oversleeping_budget[502] PASSED [100%]\n\n============================== 4 passed in 0.05s ===============================",
+ "stderr_tail": ""
+}

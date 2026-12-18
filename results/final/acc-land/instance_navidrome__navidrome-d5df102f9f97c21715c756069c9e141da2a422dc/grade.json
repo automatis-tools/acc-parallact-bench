@@ -1,0 +1,19 @@
+{
+ "applied": "ok",
+ "tests_arg": "TestShareUpdateOmitsZeroExpiration,TestShareUpdateHonorsRequestedColumns",
+ "all_tests": {
+  "TestShareUpdateHonorsRequestedColumns": "PASSED",
+  "TestShareUpdateOmitsZeroExpiration": "PASSED"
+ },
+ "fail_to_pass": {
+  "TestShareUpdateOmitsZeroExpiration": "PASSED",
+  "TestShareUpdateHonorsRequestedColumns": "PASSED"
+ },
+ "pass_to_pass": {},
+ "n_pass": 2,
+ "n_total": 2,
+ "p2p_pass": 0,
+ "p2p_total": 0,
+ "stdout_tail": "Running selected tests: TestShareUpdateOmitsZeroExpiration TestShareUpdateHonorsRequestedColumns\n# github.com/navidrome/navidrome/scanner/metadata/taglib\ntaglib_wrapper.cpp: In function 'int taglib_read(const char*, long unsigned int)':\ntaglib_wrapper.cpp:33:55: warning: 'virtual int TagLib::AudioProperties::length() const' is deprecated [-Wdeprecated-declarations]\n   33 |   go_map_put_int(id, (char *)\"duration\", props->length());\n      |                                          ~~~~~~~~~~~~~^~\nIn file included from /usr/local/include/taglib/asfproperties.h:31,\n                 from /usr/local/include/taglib/asffile.h:32,\n                 from taglib_wrapper.cpp:6:\n/usr/local/include/taglib/audioproperties.h:82:17: note: declared here\n   82 |     virtual int length() const;\n      |                 ^~~~~~\n=== RUN   TestShareUpdateHonorsRequestedColumns\n--- PASS: TestShareUpdateHonorsRequestedColumns (0.00s)\nok  \tgithub.com/navidrome/navidrome/core\t0.072s\n# github.com/navidrome/navidrome/scanner/metadata/taglib [github.com/navidrome/navidrome/scanner/metadata.test]\ntaglib_wrapper.cpp: In function 'int taglib_read(const char*, long unsigned int)':\ntaglib_wrapper.cpp:33:55: warning: 'virtual int TagLib::AudioProperties::length() const' is deprecated [-Wdeprecated-declarations]\n   33 |   go_map_put_int(id, (char *)\"duration\", props->length());\n      |                                          ~~~~~~~~~~~~~^~\nIn file included from /usr/local/include/taglib/asfproperties.h:31,\n                 from /usr/local/include/taglib/asffile.h:32,\n                 from taglib_wrapper.cpp:6:\n/usr/local/include/taglib/audioproperties.h:82:17: note: declared here\n   82 |     virtual int length() const;\n      |                 ^~~~~~\n# github.com/navidrome/navidrome/scanner/metadata/taglib [github.com/navidrome/navidrome/scanner/metadata/taglib.test]\ntaglib_wrapper.cpp: In function 'int taglib_read(const char*, long unsigned int)':\ntaglib_wrapper.cpp:33:55: warning: 'virtual int TagLib::AudioProperties::length() const' is deprecated [-Wdeprecated-declarations]\n   33 |   go_map_put_int(id, (char *)\"duration\", props->length());\n      |                                          ~~~~~~~~~~~~~^~\nIn file included from /usr/local/include/taglib/asfproperties.h:31,\n                 from /usr/local/include/taglib/asffile.h:32,\n                 from taglib_wrapper.cpp:6:\n/usr/local/include/taglib/audioproperties.h:82:17: note: declared here\n   82 |     virtual int length() const;\n      |                 ^~~~~~\n=== RUN   TestShareUpdateOmitsZeroExpiration\n--- PASS: TestShareUpdateOmitsZeroExpiration (0.00s)\nok  \tgithub.com/navidrome/navidrome/server/subsonic\t0.083s",
+ "stderr_tail": ""
+}

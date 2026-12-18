@@ -1,0 +1,20 @@
+{
+ "id": "instance_qutebrowser__qutebrowser-96b997802e942937e81d2b8a32d08f00d3f4bc4e-v5fc38aaf22415ab0b70567368332beee7955b367",
+ "cond": "oracle",
+ "conflict": false,
+ "passed": false,
+ "a_ok": false,
+ "b_ok": true,
+ "wall": 128,
+ "usd": 0.789,
+ "agents": {
+  "A": {
+   "usd": 0.788541,
+   "wall": 128,
+   "turns": 17,
+   "models": [
+    "claude-opus-4-8"
+   ]
+  }
+ }
+}

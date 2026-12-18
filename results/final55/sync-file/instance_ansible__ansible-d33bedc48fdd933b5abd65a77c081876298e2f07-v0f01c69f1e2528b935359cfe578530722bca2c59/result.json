@@ -1,0 +1,28 @@
+{
+ "id": "instance_ansible__ansible-d33bedc48fdd933b5abd65a77c081876298e2f07-v0f01c69f1e2528b935359cfe578530722bca2c59",
+ "cond": "sync-file",
+ "conflict": true,
+ "passed": false,
+ "a_ok": false,
+ "b_ok": false,
+ "wall": 150,
+ "usd": 1.228,
+ "agents": {
+  "A": {
+   "usd": 0.6340626,
+   "wall": 118,
+   "turns": 11,
+   "models": [
+    "claude-opus-5-5"
+   ]
+  },
+  "B": {
+   "usd": 0.5940908,
+   "wall": 150,
+   "turns": 16,
+   "models": [
+    "claude-opus-5-5"
+   ]
+  }
+ }
+}

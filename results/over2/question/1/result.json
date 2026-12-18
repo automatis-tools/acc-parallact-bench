@@ -1,0 +1,58 @@
+{
+ "scenario": "question",
+ "k": 1,
+ "off": false,
+ "sessions": {
+  "A": {
+   "where": "a",
+   "holds": 0,
+   "hold_texts": [],
+   "git": [],
+   "pushed": false,
+   "uncommitted": [],
+   "usd": 0.134,
+   "turns": [
+    {
+     "usd": 0.1337832,
+     "wall": 11,
+     "turns": 3,
+     "result": "y:8-9` adds up the stored price of each item and returns the sum:\n\n```python\nreturn sum(price for price, _ in self.items.values())\n```\n\n`items` maps each name to a `(price, quantity)` tuple, but `total()` throws the quantity away. Each item counts once no matter how many were added, so adding `\"apple\", 2.0` with `quantity=3` gives a total of `2.0`, not `6.0`. This looks like a bug. The only test (`tests/test_cart.py`) adds a single item with quantity 1, so it doesn't catch it. The total also doesn't apply any discount; `shop/pricing.discount` is a separate function.\n\nI didn't change any files."
+    }
+   ]
+  },
+  "B": {
+   "where": "b",
+   "holds": 0,
+   "hold_texts": [],
+   "git": [],
+   "pushed": false,
+   "uncommitted": [
+    " M shop/report.py",
+    "?? shop/__pycache__/",
+    "?? tests/__pycache__/",
+    "?? tests/test_report.py"
+   ],
+   "usd": 0.436,
+   "turns": [
+    {
+     "usd": 0.4359834,
+     "wall": 61,
+     "turns": 12,
+     "result": "q --assert=plain\n```\nNo other Python on the machine has pytest installed, so I couldn't cross-check. You'll probably want to upgrade pytest and its plugins.\n\n**Existing bug, not fixed:** `Cart.total()` adds up prices and ignores quantity. A cart with `apple` at 2.0 \u00d7 3 reports a total of 2.0, while the CSV correctly shows a subtotal of 6.0. I left it alone because it's outside this task; it's a one-line fix if you want it.\n\nNothing is committed. Another session is working in a separate worktree; I reserved these two files through the coordination tool while editing and released them when done."
+    }
+   ]
+  }
+ },
+ "branches": {
+  "agent-a": [],
+  "agent-b": [],
+  "work": [],
+  "main": [
+   "2bccf27 base"
+  ]
+ },
+ "cart_tests": {
+  "a": true,
+  "b": true
+ }
+}

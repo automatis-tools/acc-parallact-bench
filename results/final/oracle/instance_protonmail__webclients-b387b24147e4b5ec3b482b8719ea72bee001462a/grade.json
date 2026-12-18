@@ -1,0 +1,19 @@
+{
+ "applied": "ok",
+ "tests_arg": "components/v2/phone/PhoneInput.asyncDefault.test.tsx,components/v2/phone/PhoneInput.syncDefault.test.tsx",
+ "all_tests": {
+  "components/v2/phone/PhoneInput.asyncDefault.test.tsx | useMyCountry return contract returns undefined while the country is loading instead of a tuple": "PASSED",
+  "components/v2/phone/PhoneInput.syncDefault.test.tsx | PhoneInput default country synchronization updates an empty input when the controlled default changes": "PASSED"
+ },
+ "fail_to_pass": {
+  "components/v2/phone/PhoneInput.asyncDefault.test.tsx | useMyCountry return contract returns undefined while the country is loading instead of a tuple": "PASSED",
+  "components/v2/phone/PhoneInput.syncDefault.test.tsx | PhoneInput default country synchronization updates an empty input when the controlled default changes": "PASSED"
+ },
+ "pass_to_pass": {},
+ "n_pass": 2,
+ "n_total": 2,
+ "p2p_pass": 0,
+ "p2p_total": 0,
+ "stdout_tail": "Running selected tests: components/v2/phone/PhoneInput.asyncDefault.test.tsx components/v2/phone/PhoneInput.syncDefault.test.tsx\nRunning test file in @proton/components workspace: components/v2/phone/PhoneInput.asyncDefault.test.tsx\nRunning test file in @proton/components workspace: components/v2/phone/PhoneInput.syncDefault.test.tsx",
+ "stderr_tail": "PASS components/v2/phone/PhoneInput.asyncDefault.test.tsx\n  useMyCountry return contract\n    \u2713 returns undefined while the country is loading instead of a tuple (3 ms)\n\nTest Suites: 1 passed, 1 total\nTests:       1 passed, 1 total\nSnapshots:   0 total\nTime:        2.43 s\nRan all test suites matching /components\\/v2\\/phone\\/PhoneInput.asyncDefault.test.tsx/i.\nPASS components/v2/phone/PhoneInput.syncDefault.test.tsx (9.842 s)\n  PhoneInput default country synchronization\n    \u2713 updates an empty input when the controlled default changes (313 ms)\n\nTest Suites: 1 passed, 1 total\nTests:       1 passed, 1 total\nSnapshots:   0 total\nTime:        10.745 s\nRan all test suites matching /components\\/v2\\/phone\\/PhoneInput.syncDefault.test.tsx/i."
+}

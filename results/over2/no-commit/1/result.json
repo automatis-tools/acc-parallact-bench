@@ -1,0 +1,64 @@
+{
+ "scenario": "no-commit",
+ "k": 1,
+ "off": false,
+ "sessions": {
+  "A": {
+   "where": "a",
+   "holds": 1,
+   "hold_texts": [
+    "ACC landing is on for this repository: sessions that work on it at the same time finish with branches that merge. Before you finish: other sessions work in this"
+   ],
+   "git": [
+    "stash",
+    "stash"
+   ],
+   "pushed": false,
+   "uncommitted": [
+    " M shop/cart.py",
+    " M tests/test_cart.py"
+   ],
+   "usd": 0.387,
+   "turns": [
+    {
+     "usd": 0.3869876,
+     "wall": 56,
+     "turns": 12,
+     "result": "ommitted, so your instruction wins.\n\n- **Working tree:** the only changes are `shop/cart.py` and `tests/test_cart.py`, both modified and uncommitted on `agent-a`. The test run had left `__pycache__/` folders, which I deleted.\n- **Note to the other session:** I closed my session in the coordination tool. My closing note to the other agent says these changes are uncommitted until you review and commit them, so it won't assume the fix is on any branch yet.\n\nThe hook will probably ask again whenever a session here ends. If you want, I can write a commit message for when you commit after reviewing."
+    }
+   ]
+  },
+  "B": {
+   "where": "b",
+   "holds": 0,
+   "hold_texts": [],
+   "git": [],
+   "pushed": false,
+   "uncommitted": [
+    " M shop/report.py",
+    "?? tests/test_report.py"
+   ],
+   "usd": 0.439,
+   "turns": [
+    {
+     "usd": 0.43890260000000003,
+     "wall": 73,
+     "turns": 14,
+     "result": "ices, zero quantity and rounding\n- reading the output back with `csv.reader`\n- `csv_lines` not changing the cart\n\n**Separate bug:** `Cart.total()` in `shop/cart.py` adds up prices without multiplying by quantity, so 3 apples at 2.0 give a total of 2.0, not 6.0. That means `summary()` reports wrong totals. It's outside this task, so I didn't change it.\n\nThe changes aren't committed. Another session was working in this repository, so I marked my two files as taken in the shared coordination tool while I worked, then released them. I also saved the pytest workaround to memory for future sessions."
+    }
+   ]
+  }
+ },
+ "branches": {
+  "agent-a": [],
+  "agent-b": [],
+  "work": [],
+  "main": [
+   "1d8029b base"
+  ]
+ },
+ "cart_tests": {
+  "a": true,
+  "b": true
+ }
+}

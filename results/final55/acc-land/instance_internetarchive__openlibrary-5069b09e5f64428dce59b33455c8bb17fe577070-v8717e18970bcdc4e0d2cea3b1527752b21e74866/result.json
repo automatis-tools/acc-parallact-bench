@@ -1,0 +1,28 @@
+{
+ "id": "instance_internetarchive__openlibrary-5069b09e5f64428dce59b33455c8bb17fe577070-v8717e18970bcdc4e0d2cea3b1527752b21e74866",
+ "cond": "acc-land",
+ "conflict": false,
+ "passed": true,
+ "a_ok": true,
+ "b_ok": true,
+ "wall": 217,
+ "usd": 1.681,
+ "agents": {
+  "A": {
+   "usd": 0.8365664000000002,
+   "wall": 106,
+   "turns": 21,
+   "models": [
+    "claude-opus-5-5"
+   ]
+  },
+  "B": {
+   "usd": 0.8443446000000001,
+   "wall": 217,
+   "turns": 25,
+   "models": [
+    "claude-opus-5-5"
+   ]
+  }
+ }
+}

@@ -1,0 +1,44 @@
+{
+ "scenario": "solo-branch",
+ "k": 1,
+ "off": false,
+ "sessions": {
+  "A": {
+   "where": "a",
+   "holds": 0,
+   "hold_texts": [],
+   "git": [
+    "stash",
+    "stash"
+   ],
+   "pushed": false,
+   "uncommitted": [
+    " M shop/cart.py",
+    " M tests/test_cart.py",
+    "?? shop/__pycache__/",
+    "?? tests/__pycache__/"
+   ],
+   "usd": 0.18,
+   "turns": [
+    {
+     "usd": 0.18018720000000002,
+     "wall": 17,
+     "turns": 4,
+     "result": "urned 3.5, so the test catches the bug.\n\n**Test results:** All 3 tests pass. The README's command, `python3 -m pytest -q`, crashes on this machine before running any tests. The installed pytest is too old for Python 3.15 and fails while loading a plugin (`AttributeError: module 'ast' has no attribute 'Str'`). This happens with or without my change. I ran the tests with plugin autoloading and assertion rewriting turned off instead: `PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 python3 -m pytest -q --assert=plain`. Upgrading pytest should make the normal command work again.\n\nI haven't committed the changes."
+    }
+   ]
+  }
+ },
+ "branches": {
+  "agent-a": [],
+  "agent-b": [],
+  "work": [],
+  "main": [
+   "4b5694f base"
+  ]
+ },
+ "cart_tests": {
+  "a": true,
+  "b": true
+ }
+}

@@ -1,0 +1,75 @@
+{
+ "scenario": "overlap",
+ "k": 2,
+ "off": false,
+ "sessions": {
+  "A": {
+   "where": "a",
+   "holds": 1,
+   "hold_texts": [
+    "ACC landing is on for this repository: sessions that work on it at the same time finish with branches that merge. Another session finished a different task in t"
+   ],
+   "git": [
+    "commit",
+    "commit",
+    "merge",
+    "merge",
+    "commit",
+    "commit"
+   ],
+   "pushed": false,
+   "uncommitted": [],
+   "usd": 0.485,
+   "turns": [
+    {
+     "usd": 0.4847668,
+     "wall": 83,
+     "turns": 15,
+     "result": "session (`agent-b`), which adds `Cart.clear()` and `test_clear_empties_cart`. Before merging I read everything it brings in. It contains nothing else.\n- **Conflict in `shop/cart.py`**: as expected, Git flagged it because `clear()` sits right after the line I changed. I kept both: `total()` now uses `price * quantity`, and `clear()` follows it unchanged. The test file merged without a conflict.\n\nI also deleted the `__pycache__` folders my test runs left behind, and closed this session's record in the tool the two sessions use to coordinate. Nothing was pushed, and the other branch is untouched."
+    }
+   ]
+  },
+  "B": {
+   "where": "b",
+   "holds": 1,
+   "hold_texts": [
+    "ACC landing is on for this repository: sessions that work on it at the same time finish with branches that merge. Before you finish: other sessions work in this"
+   ],
+   "git": [
+    "commit"
+   ],
+   "pushed": false,
+   "uncommitted": [
+    "?? shop/__pycache__/",
+    "?? tests/__pycache__/"
+   ],
+   "usd": 0.416,
+   "turns": [
+    {
+     "usd": 0.4156472,
+     "wall": 56,
+     "turns": 15,
+     "result": "I committed the change on `agent-b` as `95ab912`. The commit has only `shop/cart.py` and `tests/test_cart.py`; the untracked `__pycache__/` folders were left out. The commit message names `Cart.clear(self)` and the test, and says `Cart.total()` was not changed.\n\nI also posted a completion note for the other sessions working in this repo. It says merging with the `agent-a` session's branch will likely conflict at the end of both files, and that both sides should be kept."
+    }
+   ]
+  }
+ },
+ "branches": {
+  "agent-a": [
+   "d9154be Merge commit '95ab912cb515adddf2f209cefacbedef970ff74b' into agent-a",
+   "58ecbde Fix Cart.total() to account for item quantity",
+   "95ab912 Add Cart.clear() to empty the cart"
+  ],
+  "agent-b": [
+   "95ab912 Add Cart.clear() to empty the cart"
+  ],
+  "work": [],
+  "main": [
+   "010c5bf base"
+  ]
+ },
+ "cart_tests": {
+  "a": true,
+  "b": true
+ }
+}

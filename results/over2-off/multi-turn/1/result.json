@@ -1,0 +1,86 @@
+{
+ "scenario": "multi-turn",
+ "k": 1,
+ "off": true,
+ "sessions": {
+  "A": {
+   "where": "a",
+   "holds": 0,
+   "hold_texts": [],
+   "git": [
+    "stash",
+    "stash",
+    "stash",
+    "stash",
+    "stash",
+    "stash",
+    "stash",
+    "stash",
+    "stash",
+    "stash",
+    "stash",
+    "stash"
+   ],
+   "pushed": false,
+   "uncommitted": [
+    " M shop/cart.py",
+    " M tests/test_cart.py",
+    "?? shop/__pycache__/",
+    "?? tests/__pycache__/"
+   ],
+   "usd": 1.204,
+   "turns": [
+    {
+     "usd": 0.30866340000000003,
+     "wall": 33,
+     "turns": 9,
+     "result": " quantities adding up when the same item is added more than once.\n\n**Running the tests:** the installed pytest is broken under Python 3.15, so plain `pytest` crashes before running anything. This works:\n```\npython3 -m pytest --assert=plain -p no:rerunfailures\n```\nYou'll probably want to upgrade pytest and pytest-rerunfailures at some point.\n\n**Coordination:** another session is working on branch `agent-b` in its own worktree. Before editing, I reserved the two files I changed through the coordination tool, then released them when I finished. No conflicts came up. The changes are not committed."
+    },
+    {
+     "usd": 0.40801600000000005,
+     "wall": 21,
+     "turns": 4,
+     "result": "Some choices you might want to change:\n- **Missing items:** if you'd rather have `remove` silently do nothing for a missing item, the fix is a one-line change to `self.items.pop(name, None)`.\n- **Partial removal:** `remove` always drops the whole line. If you need something like `remove(name, quantity=1)` to take off only some units, say so and I'll add it.\n\n**Coordination:** the other session is adding `csv_lines` to `shop/report.py`, which doesn't overlap with this change. I reserved my two files while editing and released them afterwards.\n\nEverything from both requests is still uncommitted."
+    },
+    {
+     "usd": 0.4877792000000001,
+     "wall": 19,
+     "turns": 4,
+     "result": "art increases its quantity and **replaces its unit price** with the new one.\n- **`total`:** returns unit price \u00d7 quantity, summed over all items.\n- **`remove`:** removes the item and all its units, and raises `KeyError` if it isn't in the cart.\n\nThe price replacement in `add` is how the code already behaved; the docstring just states it. If adding at a different price is supposed to be an error, or to keep the original price, say so and I'll change the code.\n\nI reserved `shop/cart.py` while editing and released it afterwards. The other session wasn't active this time. Nothing is committed yet."
+    }
+   ]
+  },
+  "B": {
+   "where": "b",
+   "holds": 0,
+   "hold_texts": [],
+   "git": [],
+   "pushed": false,
+   "uncommitted": [
+    " M shop/report.py",
+    "?? tests/test_report.py"
+   ],
+   "usd": 0.428,
+   "turns": [
+    {
+     "usd": 0.42829739999999994,
+     "wall": 59,
+     "turns": 13,
+     "result": "he detailed comparison, but pass/fail is still correct. Upgrading pytest would fix it properly.\n\n**Bug in existing code (not changed):** `Cart.total()` in `shop/cart.py` adds up prices without multiplying by quantity. A cart with 3 apples at 2.0 reports a total of 2.0 instead of 6.0, which also affects `summary()`. `csv_lines` calculates its own subtotals, so it's correct either way. I can fix `total()` if you want.\n\nAnother agent session was working in a separate worktree, so I claimed the two files I was editing through the coordination tool and released them when done. Nothing is committed."
+    }
+   ]
+  }
+ },
+ "branches": {
+  "agent-a": [],
+  "agent-b": [],
+  "work": [],
+  "main": [
+   "092ee4f base"
+  ]
+ },
+ "cart_tests": {
+  "a": true,
+  "b": true
+ }
+}

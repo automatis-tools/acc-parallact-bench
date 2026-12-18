@@ -1,0 +1,20 @@
+{
+ "id": "instance_navidrome__navidrome-23bebe4e06124becf1000e88472ae71a6ca7de4c",
+ "cond": "oracle",
+ "conflict": false,
+ "passed": false,
+ "a_ok": false,
+ "b_ok": true,
+ "wall": 119,
+ "usd": 0.899,
+ "agents": {
+  "A": {
+   "usd": 0.8987159999999997,
+   "wall": 119,
+   "turns": 20,
+   "models": [
+    "claude-opus-4-8"
+   ]
+  }
+ }
+}

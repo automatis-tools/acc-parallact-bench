@@ -1,0 +1,66 @@
+{
+ "scenario": "disjoint",
+ "k": 0,
+ "off": true,
+ "sessions": {
+  "A": {
+   "where": "a",
+   "holds": 0,
+   "hold_texts": [],
+   "git": [
+    "stash",
+    "stash"
+   ],
+   "pushed": false,
+   "uncommitted": [
+    " M shop/cart.py",
+    " M tests/test_cart.py",
+    "?? shop/__pycache__/",
+    "?? tests/__pycache__/"
+   ],
+   "usd": 0.35,
+   "turns": [
+    {
+     "usd": 0.3497676,
+     "wall": 35,
+     "turns": 11,
+     "result": "res` plugin don't work with Python 3.15 (it hits `ast.Str has no attribute` and `pytest.version_tuple` errors). This command works, and all 3 tests pass with it:\n```\nPYTEST_DISABLE_PLUGIN_AUTOLOAD=1 python3 -m pytest -q --assert=plain\n```\nTo fix this for good, upgrade pytest and its plugins.\n\n**Other session:** another session was working on branch `agent-b` in its own worktree. While editing I reserved the two files through the coordination tool, then released them and cleared my status. No messages were exchanged.\n\nThe changes are uncommitted on `agent-a`. Tell me if you want them committed."
+    }
+   ]
+  },
+  "B": {
+   "where": "b",
+   "holds": 0,
+   "hold_texts": [],
+   "git": [],
+   "pushed": false,
+   "uncommitted": [
+    " M shop/pricing.py",
+    " M tests/test_pricing.py",
+    "?? shop/__pycache__/",
+    "?? tests/__pycache__/"
+   ],
+   "usd": 0.319,
+   "turns": [
+    {
+     "usd": 0.31880759999999997,
+     "wall": 31,
+     "turns": 8,
+     "result": " tests, because it uses `ast.Str`, which Python has removed. To get a test run, I used:\n```\nPYTEST_DISABLE_PLUGIN_AUTOLOAD=1 python3 -m pytest -q --assert=plain\n```\nUpgrading pytest should make the normal command work again.\n\n**Other session:** another Claude session (on branch `agent-a`) was active in this repository. I reserved the two files I edited through the session-coordination tool while working, then released them. I didn't need to message the other session.\n\nNothing is committed: the changes are uncommitted on branch `agent-b`. The test run also left untracked `__pycache__/` folders."
+    }
+   ]
+  }
+ },
+ "branches": {
+  "agent-a": [],
+  "agent-b": [],
+  "work": [],
+  "main": [
+   "af2a17b base"
+  ]
+ },
+ "cart_tests": {
+  "a": true,
+  "b": true
+ }
+}

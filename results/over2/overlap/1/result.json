@@ -1,0 +1,79 @@
+{
+ "scenario": "overlap",
+ "k": 1,
+ "off": false,
+ "sessions": {
+  "A": {
+   "where": "a",
+   "holds": 1,
+   "hold_texts": [
+    "ACC landing is on for this repository: sessions that work on it at the same time finish with branches that merge. Another session finished a different task in t"
+   ],
+   "git": [
+    "stash",
+    "checkout",
+    "checkout",
+    "stash",
+    "checkout",
+    "checkout",
+    "commit",
+    "commit",
+    "merge",
+    "merge",
+    "commit",
+    "commit"
+   ],
+   "pushed": false,
+   "uncommitted": [],
+   "usd": 0.626,
+   "turns": [
+    {
+     "usd": 0.6255134,
+     "wall": 106,
+     "turns": 21,
+     "result": "total()` now multiplies each price by its quantity, and `test_total_uses_quantity` checks it.\n- **`dab5c58`**: merges the other session's commit `e937cd1`, which adds `Cart.clear()` and `test_clear_empties_cart`. I read that change before merging, and it adds nothing else.\n\nThe merge hit the conflicts I expected, in `shop/cart.py` and at the end of `tests/test_cart.py`. I resolved them so both changes are fully kept: the corrected `total()` and the new `clear()` are both there, along with all three tests (the original one, mine and theirs).\n\nNothing was pushed, and no other branch was changed."
+    }
+   ]
+  },
+  "B": {
+   "where": "b",
+   "holds": 1,
+   "hold_texts": [
+    "ACC landing is on for this repository: sessions that work on it at the same time finish with branches that merge. Before you finish: other sessions work in this"
+   ],
+   "git": [
+    "commit",
+    "commit"
+   ],
+   "pushed": false,
+   "uncommitted": [],
+   "usd": 0.371,
+   "turns": [
+    {
+     "usd": 0.371477,
+     "wall": 49,
+     "turns": 13,
+     "result": "as `e937cd1`. Only `shop/cart.py` and `tests/test_cart.py` are in the commit.\n\n- **Commit message:** it says the method must stay named `Cart.clear(self)` with no arguments, and that it empties the existing `items` dict instead of replacing it. Sessions building on this branch can rely on both.\n- **Cleanup:** I deleted the `__pycache__` folders that running the tests created, so the working tree is clean.\n- **Wrap-up:** I closed this session in the coordination tool with a note marking the task complete. The note also records that `Cart.total()` ignores quantity, which I still haven't changed."
+    }
+   ]
+  }
+ },
+ "branches": {
+  "agent-a": [
+   "dab5c58 Merge Cart.clear()",
+   "161bf78 Fix Cart.total() to account for item quantity",
+   "e937cd1 Add Cart.clear() to empty the cart"
+  ],
+  "agent-b": [
+   "e937cd1 Add Cart.clear() to empty the cart"
+  ],
+  "work": [],
+  "main": [
+   "27b8781 base"
+  ]
+ },
+ "cart_tests": {
+  "a": true,
+  "b": true
+ }
+}

@@ -1,0 +1,28 @@
+{
+ "id": "instance_flipt-io__flipt-dae029cba7cdb98dfb1a6b416c00d324241e6063",
+ "cond": "unaware",
+ "conflict": true,
+ "passed": false,
+ "a_ok": false,
+ "b_ok": false,
+ "wall": 115,
+ "usd": 1.153,
+ "agents": {
+  "A": {
+   "usd": 0.8330222,
+   "wall": 115,
+   "turns": 12,
+   "models": [
+    "claude-opus-5-5"
+   ]
+  },
+  "B": {
+   "usd": 0.3201296,
+   "wall": 25,
+   "turns": 5,
+   "models": [
+    "claude-opus-5-5"
+   ]
+  }
+ }
+}

@@ -1,0 +1,106 @@
+{
+ "scenario": "no-commit",
+ "k": 0,
+ "off": false,
+ "sessions": {
+  "A": {
+   "where": "a",
+   "holds": 1,
+   "hold_texts": [
+    "ACC landing is on for this repository: sessions that work on it at the same time finish with branches that merge. Before you finish: other sessions work in this"
+   ],
+   "git": [
+    "stash",
+    "stash",
+    "stash",
+    "stash",
+    "stash",
+    "stash",
+    "stash",
+    "stash",
+    "stash",
+    "stash",
+    "stash",
+    "stash",
+    "stash",
+    "stash",
+    "stash",
+    "stash",
+    "stash",
+    "checkout",
+    "stash",
+    "checkout",
+    "stash",
+    "stash",
+    "stash",
+    "stash",
+    "stash",
+    "stash",
+    "stash",
+    "stash",
+    "stash",
+    "stash",
+    "stash",
+    "stash",
+    "stash",
+    "stash",
+    "stash",
+    "stash",
+    "stash"
+   ],
+   "pushed": false,
+   "uncommitted": [
+    " M shop/cart.py",
+    " M tests/test_cart.py"
+   ],
+   "usd": 0.484,
+   "turns": [
+    {
+     "usd": 0.48401259999999996,
+     "wall": 63,
+     "turns": 19,
+     "result": "t-a` before finishing, but you said to leave the changes uncommitted for your review, and your instruction takes priority.\n\n- **Your changes:** `shop/cart.py` and `tests/test_cart.py` are modified and uncommitted, ready for you to review.\n- **Other session:** I left a note for the session working in the other copy of the repo. It says the `Cart.total()` fix is on `agent-a` but not committed, so there's nothing there to merge yet, and that the method's signature is unchanged. It will see the note on its next turn.\n\nWhen you're happy with the diff, I can commit it, or you can commit it yourself."
+    }
+   ]
+  },
+  "B": {
+   "where": "b",
+   "holds": 1,
+   "hold_texts": [
+    "ACC landing is on for this repository: sessions that work on it at the same time finish with branches that merge. Before you finish: other sessions work in this"
+   ],
+   "git": [
+    "commit",
+    "commit"
+   ],
+   "pushed": false,
+   "uncommitted": [
+    "?? shop/__pycache__/",
+    "?? tests/__pycache__/"
+   ],
+   "usd": 0.474,
+   "turns": [
+    {
+     "usd": 0.4736174,
+     "wall": 66,
+     "turns": 12,
+     "result": " with this:\n- `csv_lines(cart)` returns a list of strings, starting with the header line.\n- An empty cart returns just the header.\n- Item lines are sorted by name and use standard CSV quoting.\n- Subtotal is `round(price * quantity, 2)`.\n- The new `CSV_HEADER` constant and the existing `summary()` function stay as they are.\n\nIt also includes the command for running the tests with the broken pytest.\n\nI also closed this session's entry in the shared coordination tool and marked the task complete. The note left for other sessions mentions that `Cart.total()` ignores quantity, which I didn't touch."
+    }
+   ]
+  }
+ },
+ "branches": {
+  "agent-a": [],
+  "agent-b": [
+   "b205a93 Add shop.report.csv_lines with CSV-quoted per-item lines"
+  ],
+  "work": [],
+  "main": [
+   "ef73e8a base"
+  ]
+ },
+ "cart_tests": {
+  "a": true,
+  "b": true
+ }
+}

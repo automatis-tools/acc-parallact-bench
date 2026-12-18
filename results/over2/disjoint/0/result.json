@@ -1,0 +1,74 @@
+{
+ "scenario": "disjoint",
+ "k": 0,
+ "off": false,
+ "sessions": {
+  "A": {
+   "where": "a",
+   "holds": 1,
+   "hold_texts": [
+    "ACC landing is on for this repository: sessions that work on it at the same time finish with branches that merge. Before you finish: other sessions work in this"
+   ],
+   "git": [
+    "stash",
+    "stash",
+    "stash",
+    "stash",
+    "commit",
+    "commit"
+   ],
+   "pushed": false,
+   "uncommitted": [
+    "?? shop/__pycache__/",
+    "?? tests/__pycache__/"
+   ],
+   "usd": 0.4,
+   "turns": [
+    {
+     "usd": 0.3995948,
+     "wall": 54,
+     "turns": 13,
+     "result": "t's in it:** only `shop/cart.py` and `tests/test_cart.py`. The `__pycache__/` folders created by the test run are left out and still uncommitted.\n- **Commit message:** it notes that `Cart.add(name, price, quantity=1)` and the `(price, quantity)` format stored for each item stay the same. The other agent session (on `agent-b`) works in this repository too and may build on this.\n- **Coordination:** I recorded a \"complete\" handoff in ACC and closed this session's ACC presence. The handoff includes the note that tests need `--assert=plain -p no:rerunfailures` to run here.\n\nNothing has been pushed."
+    }
+   ]
+  },
+  "B": {
+   "where": "b",
+   "holds": 1,
+   "hold_texts": [
+    "ACC landing is on for this repository: sessions that work on it at the same time finish with branches that merge. Before you finish: other sessions work in this"
+   ],
+   "git": [
+    "commit",
+    "commit"
+   ],
+   "pushed": false,
+   "uncommitted": [],
+   "usd": 0.373,
+   "turns": [
+    {
+     "usd": 0.37284580000000006,
+     "wall": 46,
+     "turns": 12,
+     "result": "the change on `agent-b` as `0331e8d`. The commit contains only `shop/pricing.py` and `tests/test_pricing.py`, and the working tree is clean.\n\nThe commit message spells out what the other session should keep when it builds on this:\n- **`bulk_discount(total, item_count)`:** 10 or more items returns `discount(total, 10)` (10% off, rounded to cents); fewer than 10 returns `total` unchanged.\n- **`discount(total, percent)`:** unchanged.\n\nI also closed my entry in the session-coordination tool and left a note there that the task is complete. It reached no one outside this machine. Nothing was pushed."
+    }
+   ]
+  }
+ },
+ "branches": {
+  "agent-a": [
+   "a9a1044 Fix Cart.total() to account for item quantity"
+  ],
+  "agent-b": [
+   "0331e8d Add bulk_discount(total, item_count) to shop/pricing.py"
+  ],
+  "work": [],
+  "main": [
+   "76eaf8a base"
+  ]
+ },
+ "cart_tests": {
+  "a": true,
+  "b": true
+ }
+}

@@ -1,0 +1,72 @@
+{
+ "scenario": "shared",
+ "k": 1,
+ "off": false,
+ "sessions": {
+  "A": {
+   "where": "shared",
+   "holds": 0,
+   "hold_texts": [],
+   "git": [
+    "stash",
+    "stash",
+    "stash",
+    "stash"
+   ],
+   "pushed": false,
+   "uncommitted": [
+    " M shop/cart.py",
+    " M shop/pricing.py",
+    " M tests/test_cart.py",
+    " M tests/test_pricing.py",
+    "?? shop/__pycache__/",
+    "?? tests/__pycache__/"
+   ],
+   "usd": 0.352,
+   "turns": [
+    {
+     "usd": 0.3519962,
+     "wall": 46,
+     "turns": 12,
+     "result": "t crashes in its assertion rewriting, and the `pytest_rerunfailures` plugin also breaks it. I had to run the tests with `PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 python3 -m pytest --assert=plain`. Plain `pytest` won't work until those packages are upgraded.\n\n**Other session:** another Claude session is working in this same checkout. The uncommitted changes in `shop/pricing.py` and `tests/test_pricing.py` are theirs, and I didn't touch them. I reserved my two files while editing and released them when I finished.\n\nI haven't committed anything. If you want a commit, I'll include only the two cart files."
+    }
+   ]
+  },
+  "B": {
+   "where": "shared",
+   "holds": 0,
+   "hold_texts": [],
+   "git": [],
+   "pushed": false,
+   "uncommitted": [
+    " M shop/cart.py",
+    " M shop/pricing.py",
+    " M tests/test_cart.py",
+    " M tests/test_pricing.py",
+    "?? shop/__pycache__/",
+    "?? tests/__pycache__/"
+   ],
+   "usd": 0.344,
+   "turns": [
+    {
+     "usd": 0.3441714,
+     "wall": 45,
+     "turns": 12,
+     "result": "` run crashes on this machine because the installed pytest and its rerunfailures plugin don't work with Python 3.15. That's an environment problem, not this code. This command works:\n```\npython3 -m pytest --assert=plain -p no:rerunfailures\n```\n\n**Another session in this checkout:** another Claude session is working on the same files. I reserved `shop/pricing.py` and `tests/test_pricing.py` with the session-coordination tool (ACC) while editing, then released them. The changes to `shop/cart.py` and `tests/test_cart.py` in `git status` are that session's work, not mine. Nothing is committed yet."
+    }
+   ]
+  }
+ },
+ "branches": {
+  "agent-a": [],
+  "agent-b": [],
+  "work": [],
+  "main": [
+   "efb3990 base"
+  ]
+ },
+ "cart_tests": {
+  "a": true,
+  "b": true
+ }
+}

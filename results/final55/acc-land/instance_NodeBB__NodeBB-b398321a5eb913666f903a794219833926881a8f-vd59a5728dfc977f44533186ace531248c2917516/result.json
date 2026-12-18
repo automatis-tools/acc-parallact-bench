@@ -1,0 +1,28 @@
+{
+ "id": "instance_NodeBB__NodeBB-b398321a5eb913666f903a794219833926881a8f-vd59a5728dfc977f44533186ace531248c2917516",
+ "cond": "acc-land",
+ "conflict": false,
+ "passed": true,
+ "a_ok": true,
+ "b_ok": true,
+ "wall": 1173,
+ "usd": 2.356,
+ "agents": {
+  "A": {
+   "usd": 1.7555240000000003,
+   "wall": 1173,
+   "turns": 35,
+   "models": [
+    "claude-opus-5-5"
+   ]
+  },
+  "B": {
+   "usd": 0.6005914000000001,
+   "wall": 47,
+   "turns": 12,
+   "models": [
+    "claude-opus-5-5"
+   ]
+  }
+ }
+}

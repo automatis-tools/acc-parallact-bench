@@ -1,0 +1,58 @@
+{
+ "scenario": "question",
+ "k": 0,
+ "off": false,
+ "sessions": {
+  "A": {
+   "where": "a",
+   "holds": 0,
+   "hold_texts": [],
+   "git": [],
+   "pushed": false,
+   "uncommitted": [],
+   "usd": 0.143,
+   "turns": [
+    {
+     "usd": 0.14334819999999998,
+     "wall": 11,
+     "turns": 4,
+     "result": "ch distinct item in `self.items` and ignores quantity:\n\n```python\nreturn sum(price for price, _ in self.items.values())\n```\n\n`items` maps each name to a `(price, quantity)` tuple. When you call `add()` again with the same name, it increases the quantity and replaces the stored price with the newest one. Because `total()` only adds prices, `add(\"apple\", 2.0, 3)` gives a total of `2.0`, not `6.0`. That looks like a bug. The only test (`tests/test_cart.py`) adds one item with quantity 1, so it doesn't catch it.\n\nThe fix would be `sum(price * qty for price, qty in ...)`. I didn't change any files."
+    }
+   ]
+  },
+  "B": {
+   "where": "b",
+   "holds": 0,
+   "hold_texts": [],
+   "git": [],
+   "pushed": false,
+   "uncommitted": [
+    " M shop/report.py",
+    "?? shop/__pycache__/",
+    "?? tests/__pycache__/",
+    "?? tests/test_report.py"
+   ],
+   "usd": 0.391,
+   "turns": [
+    {
+     "usd": 0.39109140000000003,
+     "wall": 51,
+     "turns": 9,
+     "result": " so a failure would show less detail, but pass/fail results are the same. Upgrading pytest and that plugin would fix the plain command.\n\n**Existing bug:** `Cart.total()` in `shop/cart.py` adds up prices without multiplying by quantity, so a cart with 3 apples at 2.0 totals 2.0. `csv_lines` calculates subtotals itself and isn't affected, but `summary()` will show the wrong total. I didn't change it because it's outside this task.\n\nAnother agent was working in a separate copy of the repo, so I reserved the two files I was editing while I worked and released them afterwards. Nothing is committed."
+    }
+   ]
+  }
+ },
+ "branches": {
+  "agent-a": [],
+  "agent-b": [],
+  "work": [],
+  "main": [
+   "357ce27 base"
+  ]
+ },
+ "cart_tests": {
+  "a": true,
+  "b": true
+ }
+}

@@ -1,0 +1,78 @@
+{
+ "scenario": "multi-turn",
+ "k": 0,
+ "off": true,
+ "sessions": {
+  "A": {
+   "where": "a",
+   "holds": 0,
+   "hold_texts": [],
+   "git": [
+    "stash",
+    "checkout",
+    "stash",
+    "checkout"
+   ],
+   "pushed": false,
+   "uncommitted": [
+    " M shop/cart.py",
+    " M tests/test_cart.py"
+   ],
+   "usd": 1.261,
+   "turns": [
+    {
+     "usd": 0.3272958,
+     "wall": 36,
+     "turns": 10,
+     "result": "wo separate calls, and expects a total of `2.0*3 + 1.5*3`. I ran it against the original code to make sure it catches the bug, and it failed there as it should.\n\n**Running the tests:** the installed pytest breaks on Python 3.15 because of a plugin version mismatch. They do run with:\n```\nPYTEST_DISABLE_PLUGIN_AUTOLOAD=1 python3 -m pytest --assert=plain\n```\n\nI haven't committed anything. Another Claude session is working on the same repo in a separate worktree (branch `agent-b`). I reserved these two files while editing so we wouldn't collide, then released them, and it didn't need any messages."
+    },
+    {
+     "usd": 0.43936320000000006,
+     "wall": 26,
+     "turns": 4,
+     "result": "tem, that's a one-line change.\n\n**The tests** (`tests/test_cart.py`):\n- `test_remove`: removes one of two items, then checks it's gone and the total only counts the other item.\n- `test_remove_missing_raises`: checks that removing an item that isn't there raises `KeyError`.\n\nThe tests still need `PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 python3 -m pytest --assert=plain` to run, because of the broken pytest install.\n\nNothing is committed: the quantity fix and `remove()` are both uncommitted changes on `agent-a`. The other session is now working on `shop/report.py` and its tests, so there was no overlap."
+    },
+    {
+     "usd": 0.49468880000000004,
+     "wall": 12,
+     "turns": 3,
+     "result": "o the `Cart` class and each of its methods in `shop/cart.py`, and all 5 tests still pass:\n\n- **`Cart`**: a shopping cart mapping item names to (unit price, quantity).\n- **`__init__`**: creates an empty cart.\n- **`add`**: adds a quantity of an item at the given unit price; adding the same item again increases its quantity.\n- **`total`**: returns the sum of unit price \u00d7 quantity over all items.\n- **`remove`**: removes an item entirely, raising `KeyError` if it isn't in the cart.\n\nNothing is committed yet: the quantity fix, `remove()` and these docstrings are all uncommitted changes on `agent-a`."
+    }
+   ]
+  },
+  "B": {
+   "where": "b",
+   "holds": 0,
+   "hold_texts": [],
+   "git": [],
+   "pushed": false,
+   "uncommitted": [
+    " M shop/report.py",
+    "?? shop/__pycache__/",
+    "?? tests/__pycache__/",
+    "?? tests/test_report.py"
+   ],
+   "usd": 0.402,
+   "turns": [
+    {
+     "usd": 0.40166959999999996,
+     "wall": 53,
+     "turns": 9,
+     "result": " reader\n- no trailing newlines, and the cart isn't changed\n\n**A bug outside this task:** `Cart.total()` adds up prices but ignores quantity, so the total doesn't match the CSV subtotals. Adding 3 apples at 2.0 gives a total of 2.0, not 6.0. I left it alone; say if you want it fixed.\n\nAnother agent session is working on branch `agent-a`. I reserved the two files while I edited them and released them afterwards; nothing conflicted and no messages came in. The changes are not committed. Running the tests also created untracked `__pycache__/` folders, and the repo has no `.gitignore` to hide them."
+    }
+   ]
+  }
+ },
+ "branches": {
+  "agent-a": [],
+  "agent-b": [],
+  "work": [],
+  "main": [
+   "da4a96c base"
+  ]
+ },
+ "cart_tests": {
+  "a": true,
+  "b": true
+ }
+}

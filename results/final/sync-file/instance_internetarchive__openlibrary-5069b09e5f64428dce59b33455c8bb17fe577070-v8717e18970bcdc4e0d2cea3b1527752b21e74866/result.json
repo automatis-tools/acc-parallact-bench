@@ -1,0 +1,28 @@
+{
+ "id": "instance_internetarchive__openlibrary-5069b09e5f64428dce59b33455c8bb17fe577070-v8717e18970bcdc4e0d2cea3b1527752b21e74866",
+ "cond": "sync-file",
+ "conflict": true,
+ "passed": false,
+ "a_ok": false,
+ "b_ok": false,
+ "wall": 592,
+ "usd": 4.148,
+ "agents": {
+  "A": {
+   "usd": 2.123138,
+   "wall": 592,
+   "turns": 1,
+   "models": [
+    "claude-opus-4-8"
+   ]
+  },
+  "B": {
+   "usd": 2.0251485000000002,
+   "wall": 432,
+   "turns": 38,
+   "models": [
+    "claude-opus-4-8"
+   ]
+  }
+ }
+}

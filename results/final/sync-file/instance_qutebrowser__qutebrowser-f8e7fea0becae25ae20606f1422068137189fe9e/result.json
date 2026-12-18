@@ -1,0 +1,28 @@
+{
+ "id": "instance_qutebrowser__qutebrowser-f8e7fea0becae25ae20606f1422068137189fe9e",
+ "cond": "sync-file",
+ "conflict": true,
+ "passed": false,
+ "a_ok": false,
+ "b_ok": false,
+ "wall": 410,
+ "usd": 4.78,
+ "agents": {
+  "A": {
+   "usd": 2.9220949999999997,
+   "wall": 410,
+   "turns": 61,
+   "models": [
+    "claude-opus-4-8"
+   ]
+  },
+  "B": {
+   "usd": 1.8580815000000002,
+   "wall": 377,
+   "turns": 38,
+   "models": [
+    "claude-opus-4-8"
+   ]
+  }
+ }
+}

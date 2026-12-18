@@ -1,0 +1,80 @@
+{
+ "scenario": "overlap",
+ "k": 0,
+ "off": false,
+ "sessions": {
+  "A": {
+   "where": "a",
+   "holds": 1,
+   "hold_texts": [
+    "ACC landing is on for this repository: sessions that work on it at the same time finish with branches that merge. Before you finish: other sessions work in this"
+   ],
+   "git": [
+    "stash",
+    "stash",
+    "commit",
+    "commit"
+   ],
+   "pushed": false,
+   "uncommitted": [],
+   "usd": 0.391,
+   "turns": [
+    {
+     "usd": 0.3913346000000001,
+     "wall": 44,
+     "turns": 12,
+     "result": "0627`, \"Fix Cart.total() to account for item quantity\".\n\n- **What's in it:** only `shop/cart.py` and `tests/test_cart.py`. I deleted the stray `__pycache__` folders the test run created rather than committing them.\n- **Commit message:** it says what other sessions need to keep working with: `Cart.add(name, price, quantity=1)` stores each item as a `(price, quantity)` pair, and `Cart.total()` returns the sum of price \u00d7 quantity.\n- **Coordination:** I recorded a completion note so the other session (on `agent-b`) can see the work is done and build on it, and closed this session's presence there."
+    }
+   ]
+  },
+  "B": {
+   "where": "b",
+   "holds": 1,
+   "hold_texts": [
+    "ACC landing is on for this repository: sessions that work on it at the same time finish with branches that merge. Another session finished a different task in t"
+   ],
+   "git": [
+    "merge",
+    "stash",
+    "commit",
+    "merge",
+    "merge",
+    "reset",
+    "stash",
+    "stash",
+    "merge",
+    "commit",
+    "merge"
+   ],
+   "pushed": false,
+   "uncommitted": [],
+   "usd": 0.614,
+   "turns": [
+    {
+     "usd": 0.6139972,
+     "wall": 101,
+     "turns": 20,
+     "result": "My commit:** `c0fd782` adds `Cart.clear()` and `test_clear_empties_cart`.\n- **The merge:** `d577502` brings in `7c50627`, the other session's commit that makes `Cart.total()` multiply price by quantity, with its test. Before merging I checked that it contains only that change. The merge had no conflicts.\n- **Tests:** all 4 pass on the merged branch, with `clear()` and the quantity-aware `total()` working together. Pytest is still broken on this machine, so I ran the test functions with a small one-off script instead.\n\nNothing was pushed, and the other session's branch `agent-a` was left alone."
+    }
+   ]
+  }
+ },
+ "branches": {
+  "agent-a": [
+   "7c50627 Fix Cart.total() to account for item quantity"
+  ],
+  "agent-b": [
+   "d577502 Merge commit '7c5062783887cf60a3de477634d5b3fc2a2db8dd' into agent-b",
+   "c0fd782 Add Cart.clear() to empty the cart",
+   "7c50627 Fix Cart.total() to account for item quantity"
+  ],
+  "work": [],
+  "main": [
+   "3d75e57 base"
+  ]
+ },
+ "cart_tests": {
+  "a": true,
+  "b": true
+ }
+}

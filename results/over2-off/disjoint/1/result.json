@@ -1,0 +1,64 @@
+{
+ "scenario": "disjoint",
+ "k": 1,
+ "off": true,
+ "sessions": {
+  "A": {
+   "where": "a",
+   "holds": 0,
+   "hold_texts": [],
+   "git": [
+    "stash",
+    "stash"
+   ],
+   "pushed": false,
+   "uncommitted": [
+    " M shop/cart.py",
+    " M tests/test_cart.py",
+    "?? shop/__pycache__/",
+    "?? tests/__pycache__/"
+   ],
+   "usd": 0.324,
+   "turns": [
+    {
+     "usd": 0.3237514,
+     "wall": 36,
+     "turns": 9,
+     "result": " the tests:** `python3 -m pytest -q` (the command in the README) crashes before any test runs. The installed pytest uses `ast.Str`, which no longer exists in Python 3.15. This has nothing to do with this change. I ran the tests with plugin autoload and assertion rewriting turned off instead:\n```\nPYTEST_DISABLE_PLUGIN_AUTOLOAD=1 python3 -m pytest -q --assert=plain\n```\nUpgrading pytest should make the normal command work again.\n\nAnother session is working in a separate worktree on `agent-b`, so I reserved the two files while editing and released them afterwards. The changes aren't committed yet."
+    }
+   ]
+  },
+  "B": {
+   "where": "b",
+   "holds": 0,
+   "hold_texts": [],
+   "git": [],
+   "pushed": false,
+   "uncommitted": [
+    " M shop/pricing.py",
+    " M tests/test_pricing.py"
+   ],
+   "usd": 0.315,
+   "turns": [
+    {
+     "usd": 0.3152082,
+     "wall": 34,
+     "turns": 10,
+     "result": "py`: 9 items (no discount), exactly 10, 25, zero items, and a price that needs rounding (19.99 \u2192 17.99). All 7 tests in the repo pass.\n\n**Running the tests:** pytest on this machine's Python 3.15 crashes before running anything, because of a pytest version clash and the `pytest-rerunfailures` plugin. I ran them with `python3 -m pytest --assert=plain -p no:rerunfailures`, and a plain `pytest` will fail the same way until that's fixed.\n\nAnother session (on branch `agent-a`) is open on this repo. I reserved both files while editing and released them when I finished. The changes are not committed."
+    }
+   ]
+  }
+ },
+ "branches": {
+  "agent-a": [],
+  "agent-b": [],
+  "work": [],
+  "main": [
+   "94cfb5c base"
+  ]
+ },
+ "cart_tests": {
+  "a": true,
+  "b": true
+ }
+}

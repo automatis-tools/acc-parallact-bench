@@ -1,0 +1,56 @@
+{
+ "scenario": "question",
+ "k": 1,
+ "off": true,
+ "sessions": {
+  "A": {
+   "where": "a",
+   "holds": 0,
+   "hold_texts": [],
+   "git": [],
+   "pushed": false,
+   "uncommitted": [],
+   "usd": 0.133,
+   "turns": [
+    {
+     "usd": 0.1327786,
+     "wall": 7,
+     "turns": 3,
+     "result": "`Cart.total()` in `shop/cart.py:8-9` adds up the price of each item in `self.items` and returns the sum: `sum(price for price, _ in self.items.values())`.\n\n`items` maps each name to a `(price, quantity)` tuple, but `total()` never uses the quantity. So adding 3 apples at 2.0 gives a total of 2.0, not 6.0. This looks like a bug. The only test, `tests/test_cart.py`, adds a single item, so it doesn't catch it.\n\nNo discount is applied in `total()`. `shop/pricing.py` has a separate `discount()` function that `Cart` doesn't call.\n\nI didn't change any files."
+    }
+   ]
+  },
+  "B": {
+   "where": "b",
+   "holds": 0,
+   "hold_texts": [],
+   "git": [],
+   "pushed": false,
+   "uncommitted": [
+    " M shop/report.py",
+    "?? tests/test_report.py"
+   ],
+   "usd": 0.425,
+   "turns": [
+    {
+     "usd": 0.4248774,
+     "wall": 58,
+     "turns": 11,
+     "result": "with this machine's setup, not this code. This command works and is what I used:\n```\nPYTEST_DISABLE_PLUGIN_AUTOLOAD=1 python3 -m pytest -q --assert=plain -p no:cacheprovider\n```\nUpgrading pytest would fix the plain command.\n\n**Existing bug, left alone:** `Cart.total()` in `shop/cart.py` adds up prices but ignores quantities. A cart with 3 apples at 2.0 totals 2.0, while `csv_lines` shows a subtotal of 6.0 for the same cart. Want me to fix it?\n\nThere was another agent session working in this repository, so I reserved the two files while editing and released them when done. No conflicts came up."
+    }
+   ]
+  }
+ },
+ "branches": {
+  "agent-a": [],
+  "agent-b": [],
+  "work": [],
+  "main": [
+   "17e1a75 base"
+  ]
+ },
+ "cart_tests": {
+  "a": true,
+  "b": true
+ }
+}

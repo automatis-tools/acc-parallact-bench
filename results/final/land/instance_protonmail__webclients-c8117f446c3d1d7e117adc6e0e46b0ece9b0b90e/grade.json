@@ -1,0 +1,21 @@
+{
+ "applied": "ok",
+ "tests_arg": "tests/drive/lastActivePersistedUserSession.nullFallback.test.ts,tests/drive/lastActivePersistedUserSession.corruptionRecovery.test.ts",
+ "all_tests": {
+  "tests/drive/lastActivePersistedUserSession.nullFallback.test.ts | getLastPersistedLocalID null fallback returns null when localStorage is empty": "PASSED",
+  "tests/drive/lastActivePersistedUserSession.nullFallback.test.ts | getLastPersistedLocalID null fallback returns null when the only persisted-session key has a non-numeric ID": "PASSED",
+  "tests/drive/lastActivePersistedUserSession.corruptionRecovery.test.ts | getLastPersistedLocalID corruption recovery skips a malformed entry and returns the newest valid local ID": "PASSED"
+ },
+ "fail_to_pass": {
+  "tests/drive/lastActivePersistedUserSession.nullFallback.test.ts | getLastPersistedLocalID null fallback returns null when localStorage is empty": "PASSED",
+  "tests/drive/lastActivePersistedUserSession.nullFallback.test.ts | getLastPersistedLocalID null fallback returns null when the only persisted-session key has a non-numeric ID": "PASSED",
+  "tests/drive/lastActivePersistedUserSession.corruptionRecovery.test.ts | getLastPersistedLocalID corruption recovery skips a malformed entry and returns the newest valid local ID": "PASSED"
+ },
+ "pass_to_pass": {},
+ "n_pass": 3,
+ "n_total": 3,
+ "p2p_pass": 0,
+ "p2p_total": 0,
+ "stdout_tail": "Running selected tests: tests/drive/lastActivePersistedUserSession.nullFallback.test.ts tests/drive/lastActivePersistedUserSession.corruptionRecovery.test.ts\nRunning test file in proton-drive workspace: tests/drive/lastActivePersistedUserSession.nullFallback.test.ts\n\n=============================== Coverage summary ===============================\nStatements   : 0.22% ( 30/13112 )\nBranches     : 0.18% ( 11/6093 )\nFunctions    : 0.08% ( 3/3705 )\nLines        : 0.23% ( 30/12672 )\n================================================================================\nRunning test file in proton-drive workspace: tests/drive/lastActivePersistedUserSession.corruptionRecovery.test.ts\n\n=============================== Coverage summary ===============================\nStatements   : 0.3% ( 40/13112 )\nBranches     : 0.22% ( 14/6093 )\nFunctions    : 0.1% ( 4/3705 )\nLines        : 0.31% ( 40/12672 )\n================================================================================",
+ "stderr_tail": "PASS tests/drive/lastActivePersistedUserSession.nullFallback.test.ts (287.57 s)\n  getLastPersistedLocalID null fallback\n    \u2713 returns null when localStorage is empty (11 ms)\n    \u2713 returns null when the only persisted-session key has a non-numeric ID (2 ms)\n\nTest Suites: 1 passed, 1 total\nTests:       2 passed, 2 total\nSnapshots:   0 total\nTime:        410.036 s\nRan all test suites matching /tests\\/drive\\/lastActivePersistedUserSession.nullFallback.test.ts/i.\nPASS tests/drive/lastActivePersistedUserSession.corruptionRecovery.test.ts (14.636 s)\n  getLastPersistedLocalID corruption recovery\n    \u2713 skips a malformed entry and returns the newest valid local ID (11 ms)\n\nTest Suites: 1 passed, 1 total\nTests:       1 passed, 1 total\nSnapshots:   0 total\nTime:        38.976 s\nRan all test suites matching /tests\\/drive\\/lastActivePersistedUserSession.corruptionRecovery.test.ts/i."
+}

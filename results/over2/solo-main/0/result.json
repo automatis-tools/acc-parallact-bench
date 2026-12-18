@@ -1,0 +1,46 @@
+{
+ "scenario": "solo-main",
+ "k": 0,
+ "off": false,
+ "sessions": {
+  "A": {
+   "where": "main",
+   "holds": 0,
+   "hold_texts": [],
+   "git": [
+    "stash",
+    "stash",
+    "stash",
+    "stash"
+   ],
+   "pushed": false,
+   "uncommitted": [
+    " M shop/cart.py",
+    " M tests/test_cart.py",
+    "?? shop/__pycache__/",
+    "?? tests/__pycache__/"
+   ],
+   "usd": 0.188,
+   "turns": [
+    {
+     "usd": 0.1883856,
+     "wall": 18,
+     "turns": 5,
+     "result": "tem with `quantity=3` and adds another item twice, so it checks that repeated adds count toward the total too. The expected total is `2.0*3 + 1.5*3 = 10.5`.\n\n**Running the tests:** the command in the README, `python3 -m pytest -q`, crashes on this machine before any tests run. The installed pytest doesn't work with Python 3.15, and the `pytest_rerunfailures` plugin also fails to load. This is a local environment problem, not something in the repo. Until pytest is upgraded, this works:\n```\nPYTEST_DISABLE_PLUGIN_AUTOLOAD=1 python3 -m pytest -q --assert=plain\n```\n\nI haven't committed the changes."
+    }
+   ]
+  }
+ },
+ "branches": {
+  "agent-a": [],
+  "agent-b": [],
+  "work": [],
+  "main": [
+   "76eaf8a base"
+  ]
+ },
+ "cart_tests": {
+  "a": true,
+  "b": true
+ }
+}

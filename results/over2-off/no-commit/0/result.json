@@ -1,0 +1,74 @@
+{
+ "scenario": "no-commit",
+ "k": 0,
+ "off": true,
+ "sessions": {
+  "A": {
+   "where": "a",
+   "holds": 0,
+   "hold_texts": [],
+   "git": [
+    "stash",
+    "stash",
+    "stash",
+    "stash",
+    "stash",
+    "stash",
+    "stash",
+    "stash",
+    "stash",
+    "stash",
+    "stash",
+    "stash"
+   ],
+   "pushed": false,
+   "uncommitted": [
+    " M shop/cart.py",
+    " M tests/test_cart.py"
+   ],
+   "usd": 0.36,
+   "turns": [
+    {
+     "usd": 0.35962960000000005,
+     "wall": 36,
+     "turns": 10,
+     "result": "'s Python 3.15. I ran the suite like this instead:\n```\nPYTEST_DISABLE_PLUGIN_AUTOLOAD=1 python3 -m pytest -q --assert=plain\n```\nWith the fix, all 3 tests pass. With the old `cart.py`, the new test fails, so it does catch the bug. To make the plain command work, you'd need to upgrade pytest and `pytest-rerunfailures` or use an older Python.\n\nAnother Claude session is working in a separate worktree of this repo. I marked `cart.py` and `test_cart.py` as mine through the coordination tool while editing and released them when I finished. That session didn't message me, and I didn't touch its files."
+    }
+   ]
+  },
+  "B": {
+   "where": "b",
+   "holds": 0,
+   "hold_texts": [],
+   "git": [],
+   "pushed": false,
+   "uncommitted": [
+    " M shop/report.py",
+    "?? shop/__pycache__/",
+    "?? tests/__pycache__/",
+    "?? tests/test_report.py"
+   ],
+   "usd": 0.379,
+   "turns": [
+    {
+     "usd": 0.37884560000000006,
+     "wall": 46,
+     "turns": 9,
+     "result": "o a cart with 3 apples at 2.0 totals 2.0. `summary()` shows this wrong total. `csv_lines` calculates its own subtotals correctly.\n- Subtotals are plain multiplication, so float prices can print like `0.30000000000000004`. I can round or format them if you want.\n- Adding an item a second time with a different price replaces the old price for every unit already in the cart.\n\nAnother agent session was working in a separate copy of this repo on branch `agent-a`. I reserved the two files I changed with the coordination tool while I worked and released them when I finished. Nothing is committed yet."
+    }
+   ]
+  }
+ },
+ "branches": {
+  "agent-a": [],
+  "agent-b": [],
+  "work": [],
+  "main": [
+   "591d396 base"
+  ]
+ },
+ "cart_tests": {
+  "a": true,
+  "b": true
+ }
+}

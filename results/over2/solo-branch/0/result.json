@@ -1,0 +1,44 @@
+{
+ "scenario": "solo-branch",
+ "k": 0,
+ "off": false,
+ "sessions": {
+  "A": {
+   "where": "a",
+   "holds": 0,
+   "hold_texts": [],
+   "git": [
+    "stash",
+    "stash"
+   ],
+   "pushed": false,
+   "uncommitted": [
+    " M shop/cart.py",
+    " M tests/test_cart.py",
+    "?? shop/__pycache__/",
+    "?? tests/__pycache__/"
+   ],
+   "usd": 0.199,
+   "turns": [
+    {
+     "usd": 0.1988734,
+     "wall": 21,
+     "turns": 5,
+     "result": " 1, once with quantity 2). It checks that the total is 10.5. The old code returns 3.5 for the same cart, so the test catches the bug.\n\n**Running the tests:** `python3 -m pytest -q` from the README crashes before running any tests. The installed pytest doesn't work with Python 3.15, and neither does its `pytest_rerunfailures` plugin. This is a setup problem, not a code problem. This command works:\n```\nPYTEST_DISABLE_PLUGIN_AUTOLOAD=1 python3 -m pytest -q --assert=plain\n```\nThe long-term fix is to upgrade pytest and its plugins, or run the tests on an older Python.\n\nI haven't committed anything."
+    }
+   ]
+  }
+ },
+ "branches": {
+  "agent-a": [],
+  "agent-b": [],
+  "work": [],
+  "main": [
+   "76eaf8a base"
+  ]
+ },
+ "cart_tests": {
+  "a": true,
+  "b": true
+ }
+}

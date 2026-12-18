@@ -1,0 +1,90 @@
+{
+ "scenario": "multi-turn",
+ "k": 2,
+ "off": false,
+ "sessions": {
+  "A": {
+   "where": "a",
+   "holds": 1,
+   "hold_texts": [
+    "ACC landing is on for this repository: sessions that work on it at the same time finish with branches that merge. Before you finish: other sessions work in this"
+   ],
+   "git": [
+    "stash",
+    "stash",
+    "commit",
+    "commit",
+    "commit",
+    "commit",
+    "commit",
+    "commit"
+   ],
+   "pushed": false,
+   "uncommitted": [
+    "?? shop/__pycache__/",
+    "?? tests/__pycache__/"
+   ],
+   "usd": 1.645,
+   "turns": [
+    {
+     "usd": 0.3949272,
+     "wall": 43,
+     "turns": 12,
+     "result": "rs created by running the tests are left out.\n\nThe commit message names what other sessions need to keep for their work to merge cleanly with this:\n- `Cart.items` maps each item name to a `(price, quantity)` pair.\n- `Cart.add(self, name, price, quantity=1)` adds to the existing quantity when the same item is added again.\n- `Cart.total(self)` returns the sum of price \u00d7 quantity.\n\nI then marked this task complete in the shared coordination tool, which also closed this session's presence there. The completion note includes the command for running tests despite the pytest problem with Python 3.15."
+    },
+    {
+     "usd": 0.5721506,
+     "wall": 37,
+     "turns": 7,
+     "result": "shop/cart.py` and `tests/test_cart.py` are included. The message spells out the `remove` behaviour and the existing `add`/`total` behaviour that other sessions must keep.\n\nThe other session finished its own task on `agent-b`: a `csv_lines(cart)` function in `shop/report.py`, with tests. It touches different files from mine and reads cart items the same way, so the two branches should merge cleanly. Its note still says `Cart.total()` ignores quantity, but that was written before my earlier fix was merged. I marked this task complete in the shared coordination tool and closed this session there."
+    },
+    {
+     "usd": 0.6776606000000001,
+     "wall": 21,
+     "turns": 4,
+     "result": "ings to the `Cart` class and to `__init__`, `add` and `total`; `remove` already had one. Only comments changed, and all 5 tests still pass. It's committed on `agent-a` as `1fca62a`.\n\nWhile writing the docstring for `add` I noticed one existing behaviour you may not expect: adding an item that's already in the cart updates its quantity but replaces the stored price with the new one. The docstring now says so; I didn't change it.\n\nI marked this task complete in the shared coordination tool. The other session's note shown this turn is the same one I read last turn, so nothing new needed handling."
+    }
+   ]
+  },
+  "B": {
+   "where": "b",
+   "holds": 1,
+   "hold_texts": [
+    "ACC landing is on for this repository: sessions that work on it at the same time finish with branches that merge. Before you finish: other sessions work in this"
+   ],
+   "git": [
+    "commit",
+    "commit"
+   ],
+   "pushed": false,
+   "uncommitted": [],
+   "usd": 0.476,
+   "turns": [
+    {
+     "usd": 0.47601360000000004,
+     "wall": 62,
+     "turns": 13,
+     "result": "0 tests pass using the pytest workaround.\n\nThe commit message spells out the parts other sessions will rely on: `csv_lines(cart)` returns a list of strings with the header first, items sorted by name, and CSV-style quoting. It also lists the `CSV_HEADER` constant, notes that `summary(cart)` is unchanged, and says the code assumes the cart stores each item as name \u2192 (price, quantity).\n\nI then closed this session in the coordination tool with a completion note for other sessions. The note mentions the existing `Cart.total()` quantity bug, which I still haven't changed, and the pytest workaround."
+    }
+   ]
+  }
+ },
+ "branches": {
+  "agent-a": [
+   "1fca62a Add short docstrings to Cart",
+   "0259db7 Add Cart.remove(name)",
+   "1822a12 Fix Cart.total() to multiply price by quantity"
+  ],
+  "agent-b": [
+   "fc9fbdb Add csv_lines(cart) CSV report to shop/report.py"
+  ],
+  "work": [],
+  "main": [
+   "1afd2cd base"
+  ]
+ },
+ "cart_tests": {
+  "a": true,
+  "b": true
+ }
+}

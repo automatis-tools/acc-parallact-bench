@@ -1,0 +1,19 @@
+{
+ "applied": "ok",
+ "tests_arg": "TestPerSourceLogLevelOverride,TestExistingContextUsesUpdatedGlobalLevel",
+ "all_tests": {
+  "TestExistingContextUsesUpdatedGlobalLevel": "PASSED",
+  "TestPerSourceLogLevelOverride": "PASSED"
+ },
+ "fail_to_pass": {
+  "TestPerSourceLogLevelOverride": "PASSED",
+  "TestExistingContextUsesUpdatedGlobalLevel": "PASSED"
+ },
+ "pass_to_pass": {},
+ "n_pass": 2,
+ "n_total": 2,
+ "p2p_pass": 0,
+ "p2p_total": 0,
+ "stdout_tail": "Running selected tests: TestPerSourceLogLevelOverride TestExistingContextUsesUpdatedGlobalLevel\n# github.com/mattn/go-sqlite3\nsqlite3-binding.c: In function 'sqlite3SelectNew':\nsqlite3-binding.c:128049:10: warning: function may return address of local variable [-Wreturn-local-addr]\n128049 |   return pNew;\n       |          ^~~~\nsqlite3-binding.c:128009:10: note: declared here\n128009 |   Select standin;\n       |          ^~~~~~~\n# github.com/navidrome/navidrome/scanner/metadata/taglib\ntaglib_parser.cpp: In function 'int taglib_read(const char*, long unsigned int)':\ntaglib_parser.cpp:26:53: warning: 'virtual int TagLib::AudioProperties::length() const' is deprecated [-Wdeprecated-declarations]\n   26 |   go_map_put_int(id, (char *)\"length\", props->length());\n      |                                        ~~~~~~~~~~~~~^~\nIn file included from /usr/local/include/taglib/fileref.h:33,\n                 from taglib_parser.cpp:6:\n/usr/local/include/taglib/audioproperties.h:82:17: note: declared here\n   82 |     virtual int length() const;\n      |                 ^~~~~~\n=== RUN   TestExistingContextUsesUpdatedGlobalLevel\n--- PASS: TestExistingContextUsesUpdatedGlobalLevel (0.00s)\n=== RUN   TestPerSourceLogLevelOverride\n--- PASS: TestPerSourceLogLevelOverride (0.00s)\nok  \tgithub.com/navidrome/navidrome/log\t0.038s",
+ "stderr_tail": ""
+}

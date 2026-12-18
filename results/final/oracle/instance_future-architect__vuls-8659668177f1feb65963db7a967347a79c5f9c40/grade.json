@@ -1,0 +1,37 @@
+{
+ "applied": "ok",
+ "tests_arg": "TestVulnInfos_FilterByCvssOver,TestVulnInfos_FilterIgnoreCves,TestVulnInfos_FilterUnfixed,TestVulnInfos_FilterIgnorePkgs,TestVulnInfos_FilterByConfidenceOver,TestVulnInfos_FilterByCvssOverStrictBoundary",
+ "all_tests": {
+  "TestVulnInfos_FilterByCvssOver": "PASSED",
+  "TestVulnInfos_FilterByCvssOver/over_7.0": "PASSED",
+  "TestVulnInfos_FilterByCvssOver/over_high": "PASSED",
+  "TestVulnInfos_FilterByCvssOverStrictBoundary": "PASSED",
+  "TestVulnInfos_FilterIgnoreCves": "PASSED",
+  "TestVulnInfos_FilterIgnoreCves/filter_ignored": "PASSED",
+  "TestVulnInfos_FilterUnfixed": "PASSED",
+  "TestVulnInfos_FilterUnfixed/filter_ok": "PASSED",
+  "TestVulnInfos_FilterIgnorePkgs": "PASSED",
+  "TestVulnInfos_FilterIgnorePkgs/filter_pkgs_1": "PASSED",
+  "TestVulnInfos_FilterIgnorePkgs/filter_pkgs_2": "PASSED",
+  "TestVulnInfos_FilterIgnorePkgs/filter_pkgs_3": "PASSED",
+  "TestVulnInfos_FilterByConfidenceOver": "PASSED",
+  "TestVulnInfos_FilterByConfidenceOver/over_0": "PASSED",
+  "TestVulnInfos_FilterByConfidenceOver/over_20": "PASSED",
+  "TestVulnInfos_FilterByConfidenceOver/over_100": "PASSED"
+ },
+ "fail_to_pass": {
+  "TestVulnInfos_FilterByCvssOver": "PASSED",
+  "TestVulnInfos_FilterIgnoreCves": "PASSED",
+  "TestVulnInfos_FilterUnfixed": "PASSED",
+  "TestVulnInfos_FilterIgnorePkgs": "PASSED",
+  "TestVulnInfos_FilterByConfidenceOver": "PASSED",
+  "TestVulnInfos_FilterByCvssOverStrictBoundary": "PASSED"
+ },
+ "pass_to_pass": {},
+ "n_pass": 6,
+ "n_total": 6,
+ "p2p_pass": 0,
+ "p2p_total": 0,
+ "stdout_tail": "128049 |   return pNew;\n       |          ^~~~\nsqlite3-binding.c:128009:10: note: declared here\n128009 |   Select standin;\n       |          ^~~~~~~\n?   \tgithub.com/future-architect/vuls/cmd/scanner\t[no test files]\n?   \tgithub.com/future-architect/vuls/cmd/vuls\t[no test files]\ntesting: warning: no tests to run\nPASS\nok  \tgithub.com/future-architect/vuls/config\t0.096s [no tests to run]\n?   \tgithub.com/future-architect/vuls/constant\t[no test files]\n?   \tgithub.com/future-architect/vuls/contrib/future-vuls/cmd\t[no test files]\n?   \tgithub.com/future-architect/vuls/contrib/owasp-dependency-check/parser\t[no test files]\n?   \tgithub.com/future-architect/vuls/contrib/trivy/cmd\t[no test files]\n?   \tgithub.com/future-architect/vuls/contrib/trivy/parser\t[no test files]\ntesting: warning: no tests to run\nPASS\nok  \tgithub.com/future-architect/vuls/contrib/trivy/parser/v2\t0.120s [no tests to run]\n?   \tgithub.com/future-architect/vuls/contrib/trivy/pkg\t[no test files]\n?   \tgithub.com/future-architect/vuls/cwe\t[no test files]\ntesting: warning: no tests to run\nPASS\nok  \tgithub.com/future-architect/vuls/detector\t0.162s [no tests to run]\n?   \tgithub.com/future-architect/vuls/errof\t[no test files]\ntesting: warning: no tests to run\nPASS\nok  \tgithub.com/future-architect/vuls/gost\t0.119s [no tests to run]\n?   \tgithub.com/future-architect/vuls/logging\t[no test files]\n=== RUN   TestVulnInfos_FilterByCvssOver\n=== RUN   TestVulnInfos_FilterByCvssOver/over_7.0\n=== RUN   TestVulnInfos_FilterByCvssOver/over_high\n--- PASS: TestVulnInfos_FilterByCvssOver (0.01s)\n    --- PASS: TestVulnInfos_FilterByCvssOver/over_7.0 (0.00s)\n    --- PASS: TestVulnInfos_FilterByCvssOver/over_high (0.00s)\n=== RUN   TestVulnInfos_FilterByCvssOverStrictBoundary\n--- PASS: TestVulnInfos_FilterByCvssOverStrictBoundary (0.00s)\n=== RUN   TestVulnInfos_FilterIgnoreCves\n=== RUN   TestVulnInfos_FilterIgnoreCves/filter_ignored\n--- PASS: TestVulnInfos_FilterIgnoreCves (0.00s)\n    --- PASS: TestVulnInfos_FilterIgnoreCves/filter_ignored (0.00s)\n=== RUN   TestVulnInfos_FilterUnfixed\n=== RUN   TestVulnInfos_FilterUnfixed/filter_ok\n--- PASS: TestVulnInfos_FilterUnfixed (0.00s)\n    --- PASS: TestVulnInfos_FilterUnfixed/filter_ok (0.00s)\n=== RUN   TestVulnInfos_FilterIgnorePkgs\n=== RUN   TestVulnInfos_FilterIgnorePkgs/filter_pkgs_1\n=== RUN   TestVulnInfos_FilterIgnorePkgs/filter_pkgs_2\n=== RUN   TestVulnInfos_FilterIgnorePkgs/filter_pkgs_3\n--- PASS: TestVulnInfos_FilterIgnorePkgs (0.00s)\n    --- PASS: TestVulnInfos_FilterIgnorePkgs/filter_pkgs_1 (0.00s)\n    --- PASS: TestVulnInfos_FilterIgnorePkgs/filter_pkgs_2 (0.00s)\n    --- PASS: TestVulnInfos_FilterIgnorePkgs/filter_pkgs_3 (0.00s)\n=== RUN   TestVulnInfos_FilterByConfidenceOver\n=== RUN   TestVulnInfos_FilterByConfidenceOver/over_0\n=== RUN   TestVulnInfos_FilterByConfidenceOver/over_20\n=== RUN   TestVulnInfos_FilterByConfidenceOver/over_100\n--- PASS: TestVulnInfos_FilterByConfidenceOver (0.00s)\n    --- PASS: TestVulnInfos_FilterByConfidenceOver/over_0 (0.00s)\n    --- PASS: TestVulnInfos_FilterByConfidenceOver/over_20 (0.00s)\n    --- PASS: TestVulnInfos_FilterByConfidenceOver/over_100 (0.00s)\nPASS\nok  \tgithub.com/future-architect/vuls/models\t0.144s\ntesting: warning: no tests to run\nPASS\nok  \tgithub.com/future-architect/vuls/oval\t0.141s [no tests to run]\ntesting: warning: no tests to run\nPASS\nok  \tgithub.com/future-architect/vuls/reporter\t0.209s [no tests to run]\ntesting: warning: no tests to run\nPASS\nok  \tgithub.com/future-architect/vuls/saas\t0.208s [no tests to run]\ntesting: warning: no tests to run\nPASS\nok  \tgithub.com/future-architect/vuls/scanner\t0.183s [no tests to run]\n?   \tgithub.com/future-architect/vuls/server\t[no test files]\n?   \tgithub.com/future-architect/vuls/subcmds\t[no test files]\n?   \tgithub.com/future-architect/vuls/tui\t[no test files]\ntesting: warning: no tests to run\nPASS\nok  \tgithub.com/future-architect/vuls/util\t0.064s [no tests to run]",
+ "stderr_tail": ""
+}

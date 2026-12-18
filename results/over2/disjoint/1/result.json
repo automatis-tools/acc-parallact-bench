@@ -1,0 +1,73 @@
+{
+ "scenario": "disjoint",
+ "k": 1,
+ "off": false,
+ "sessions": {
+  "A": {
+   "where": "a",
+   "holds": 0,
+   "hold_texts": [],
+   "git": [
+    "stash",
+    "checkout",
+    "checkout",
+    "stash",
+    "checkout",
+    "checkout",
+    "stash",
+    "stash"
+   ],
+   "pushed": false,
+   "uncommitted": [
+    " M shop/cart.py",
+    " M tests/test_cart.py",
+    "?? shop/__pycache__/",
+    "?? tests/__pycache__/"
+   ],
+   "usd": 0.373,
+   "turns": [
+    {
+     "usd": 0.3727386,
+     "wall": 49,
+     "turns": 12,
+     "result": "in increases its quantity.\n\n**Test results:** pytest fails while starting up (a plugin wants a newer pytest), so it never reaches the tests. Instead I called each test function directly with Python:\n- All three tests in the repo pass, including the new one and the existing pricing test.\n- On the original code, the new test's cart totals 3.5 instead of 11.5, so the test does catch the bug.\n\nThe changes are uncommitted on `agent-a`. Another Claude session working on `agent-b` in a separate copy of the repo was connected, so I reserved the two files while editing them and released them when done."
+    }
+   ]
+  },
+  "B": {
+   "where": "b",
+   "holds": 1,
+   "hold_texts": [
+    "ACC landing is on for this repository: sessions that work on it at the same time finish with branches that merge. Before you finish: other sessions work in this"
+   ],
+   "git": [
+    "commit"
+   ],
+   "pushed": false,
+   "uncommitted": [],
+   "usd": 0.365,
+   "turns": [
+    {
+     "usd": 0.3645518,
+     "wall": 45,
+     "turns": 12,
+     "result": " only `shop/pricing.py` and `tests/test_pricing.py`.\n\nAs the hook asked, the commit message says what the task required and names the signatures that need to stay the same. These are the new `bulk_discount(total, item_count)` and the existing, unchanged `discount(total, percent)`, which it reuses.\n\nI deleted the `__pycache__` folders that my test run created, so the working tree is clean. I also posted a completion note to the shared coordination log for the other session. It records the commit and that pytest doesn't run under Python 3.15 here, so I checked the tests by calling them directly."
+    }
+   ]
+  }
+ },
+ "branches": {
+  "agent-a": [],
+  "agent-b": [
+   "ffc1837 Add bulk_discount to shop.pricing"
+  ],
+  "work": [],
+  "main": [
+   "5c90d08 base"
+  ]
+ },
+ "cart_tests": {
+  "a": true,
+  "b": true
+ }
+}

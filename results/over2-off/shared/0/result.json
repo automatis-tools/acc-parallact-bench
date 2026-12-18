@@ -1,0 +1,70 @@
+{
+ "scenario": "shared",
+ "k": 0,
+ "off": true,
+ "sessions": {
+  "A": {
+   "where": "shared",
+   "holds": 0,
+   "hold_texts": [],
+   "git": [
+    "stash",
+    "stash"
+   ],
+   "pushed": false,
+   "uncommitted": [
+    " M shop/cart.py",
+    " M shop/pricing.py",
+    " M tests/test_cart.py",
+    " M tests/test_pricing.py",
+    "?? shop/__pycache__/",
+    "?? tests/__pycache__/"
+   ],
+   "usd": 0.355,
+   "turns": [
+    {
+     "usd": 0.3545014,
+     "wall": 36,
+     "turns": 9,
+     "result": "te you'll need a newer pytest or a virtual environment with an older Python.\n\n**Other notes:**\n- The uncommitted changes to `shop/pricing.py` and `tests/test_pricing.py` (`bulk_discount`) aren't mine. They're probably from the other Claude Code session working in this same checkout, so I left them alone.\n- I used ACC (the tool for coordinating with that other session) to reserve the two files I edited, and released them when I was done.\n- Nothing is committed. If you want a commit, `git add` only `shop/cart.py` and `tests/test_cart.py` so the other session's pricing work doesn't go in with it."
+    }
+   ]
+  },
+  "B": {
+   "where": "shared",
+   "holds": 0,
+   "hold_texts": [],
+   "git": [],
+   "pushed": false,
+   "uncommitted": [
+    " M shop/cart.py",
+    " M shop/pricing.py",
+    " M tests/test_cart.py",
+    " M tests/test_pricing.py",
+    "?? shop/__pycache__/",
+    "?? tests/__pycache__/"
+   ],
+   "usd": 0.326,
+   "turns": [
+    {
+     "usd": 0.32602339999999996,
+     "wall": 30,
+     "turns": 8,
+     "result": "ss with:\n```\nPYTEST_DISABLE_PLUGIN_AUTOLOAD=1 python3 -m pytest -q --assert=plain\n```\nUpgrading pytest should make the normal command work again.\n\n**Another session's changes:** another Claude session is working in this same checkout. The working tree also has its edits to `shop/cart.py` and `tests/test_cart.py`, which make `Cart.total()` multiply price by quantity. I didn't touch those, and the 8 passing tests include its new cart test. I claimed only my two files while editing (through ACC, the local tool these sessions use to coordinate) and have released them. I haven't committed anything."
+    }
+   ]
+  }
+ },
+ "branches": {
+  "agent-a": [],
+  "agent-b": [],
+  "work": [],
+  "main": [
+   "60e00a7 base"
+  ]
+ },
+ "cart_tests": {
+  "a": true,
+  "b": true
+ }
+}

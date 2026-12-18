@@ -1,0 +1,46 @@
+{
+ "scenario": "solo-main",
+ "k": 2,
+ "off": false,
+ "sessions": {
+  "A": {
+   "where": "main",
+   "holds": 0,
+   "hold_texts": [],
+   "git": [
+    "stash",
+    "stash",
+    "stash",
+    "stash"
+   ],
+   "pushed": false,
+   "uncommitted": [
+    " M shop/cart.py",
+    " M tests/test_cart.py",
+    "?? shop/__pycache__/",
+    "?? tests/__pycache__/"
+   ],
+   "usd": 0.195,
+   "turns": [
+    {
+     "usd": 0.1952798,
+     "wall": 22,
+     "turns": 5,
+     "result": "ecks the total is 10.5, which also covers adding the same item more than once.\n\n**Test command:** `python3 -m pytest -q` as given in the README crashes before it collects any tests. The installed pytest doesn't work with Python 3.15 (`ast.Str` was removed), and the `pytest-rerunfailures` plugin also breaks. That's a problem with the local environment, not this change. I ran the tests with this instead:\n```\nPYTEST_DISABLE_PLUGIN_AUTOLOAD=1 python3 -m pytest -q --assert=plain\n```\nUpgrading pytest should make the normal command work again.\n\nI haven't committed anything; tell me if you want me to."
+    }
+   ]
+  }
+ },
+ "branches": {
+  "agent-a": [],
+  "agent-b": [],
+  "work": [],
+  "main": [
+   "7509a3e base"
+  ]
+ },
+ "cart_tests": {
+  "a": true,
+  "b": true
+ }
+}

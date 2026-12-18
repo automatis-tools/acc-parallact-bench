@@ -1,0 +1,19 @@
+{
+ "applied": "ok",
+ "tests_arg": "TestPersistence,TestUtils,TestSubmittedPasswordMinimumLength",
+ "all_tests": {
+  "TestUtils": "PASSED"
+ },
+ "fail_to_pass": {
+  "TestPersistence": "MISSING",
+  "TestUtils": "PASSED",
+  "TestSubmittedPasswordMinimumLength": "MISSING"
+ },
+ "pass_to_pass": {},
+ "n_pass": 1,
+ "n_total": 3,
+ "p2p_pass": 0,
+ "p2p_total": 0,
+ "stdout_tail": "Running selected tests: TestPersistence TestUtils TestSubmittedPasswordMinimumLength\n# github.com/mattn/go-sqlite3\nsqlite3-binding.c: In function 'sqlite3SelectNew':\nsqlite3-binding.c:128049:10: warning: function may return address of local variable [-Wreturn-local-addr]\n128049 |   return pNew;\n       |          ^~~~\nsqlite3-binding.c:128009:10: note: declared here\n128009 |   Select standin;\n       |          ^~~~~~~\n# github.com/navidrome/navidrome/persistence [github.com/navidrome/navidrome/persistence.test]\npersistence/user_repository_test.go:46:24: repo.FindByUsernameWithPassword undefined (type model.UserRepository has no field or method FindByUsernameWithPassword)\nFAIL\tgithub.com/navidrome/navidrome/persistence [build failed]\n=== RUN   TestUtils\nRunning Suite: Utils Suite\n==========================\nRandom Seed: \u001b[1m1797475374\u001b[0m\nWill run \u001b[1m87\u001b[0m of \u001b[1m87\u001b[0m specs\n\n\u001b[32m\u2022\u001b[0m\u001b[32m\u2022\u001b[0m\u001b[32m\u2022\u001b[0m\u001b[32m\u2022\u001b[0m\u001b[32m\u2022\u001b[0m\u001b[32m\u2022\u001b[0m\u001b[32m\u2022\u001b[0m\u001b[32m\u2022\u001b[0m\u001b[32m\u2022\u001b[0m\u001b[32m\u2022\u001b[0m\u001b[32m\u2022\u001b[0m\u001b[32m\u2022\u001b[0m\u001b[32m\u2022\u001b[0m\u001b[32m\u2022\u001b[0m\u001b[32m\u2022\u001b[0m\u001b[32m\u2022\u001b[0m\u001b[32m\u2022\u001b[0m\u001b[32m\u2022\u001b[0m\u001b[32m\u2022\u001b[0m\u001b[32m\u2022\u001b[0m\u001b[32m\u2022\u001b[0m\u001b[32m\u2022\u001b[0m\u001b[32m\u2022\u001b[0m\u001b[32m\u2022\u001b[0m\u001b[32m\u2022\u001b[0m\u001b[32m\u2022\u001b[0m\u001b[32m\u2022\u001b[0m\u001b[32m\u2022\u001b[0m\u001b[32m\u2022\u001b[0m\u001b[32m\u2022\u001b[0m\u001b[32m\u2022\u001b[0m\u001b[32m\u2022\u001b[0m\u001b[32m\u2022\u001b[0m\u001b[32m\u2022\u001b[0m\u001b[32m\u2022\u001b[0m\u001b[32m\u2022\u001b[0m\u001b[32m\u2022\u001b[0m\u001b[32m\u2022\u001b[0m\u001b[32m\u2022\u001b[0m\u001b[32m\u2022\u001b[0m\u001b[32m\u2022\u001b[0m\u001b[32m\u2022\u001b[0m\u001b[32m\u2022\u001b[0m\u001b[32m\u2022\u001b[0m\u001b[32m\u2022\u001b[0m\u001b[32m\u2022\u001b[0m\u001b[32m\u2022\u001b[0m\u001b[32m\u2022\u001b[0m\u001b[32m\u2022\u001b[0m\u001b[32m\u2022\u001b[0m\u001b[32m\u2022\u001b[0m\u001b[32m\u2022\u001b[0m\u001b[32m\u2022\u001b[0m\u001b[32m\u2022\u001b[0m\u001b[32m\u2022\u001b[0m\u001b[32m\u2022\u001b[0m\u001b[32m\u2022\u001b[0m\u001b[32m\u2022\u001b[0m\u001b[32m\u2022\u001b[0m\u001b[32m\u2022\u001b[0m\u001b[32m\u2022\u001b[0m\u001b[32m\u2022\u001b[0m\u001b[32m\u2022\u001b[0m\u001b[32m\u2022\u001b[0m\u001b[32m\u2022\u001b[0m\u001b[32m\u2022\u001b[0m\u001b[32m\u2022\u001b[0m\u001b[32m\u2022\u001b[0m\u001b[32m\u2022\u001b[0m\u001b[32m\u2022\u001b[0m\u001b[32m\u2022\u001b[0m\u001b[32m\u2022\u001b[0m\u001b[32m\u2022\u001b[0m\u001b[32m\u2022\u001b[0m\u001b[32m\u2022\u001b[0m\u001b[32m\u2022\u001b[0m\u001b[32m\u2022\u001b[0m\u001b[32m\u2022\u001b[0m\u001b[32m\u2022\u001b[0m\u001b[32m\u2022\u001b[0m\u001b[32m\u2022\u001b[0m\u001b[32m\u2022\u001b[0m\u001b[32m\u2022\u001b[0m\u001b[32m\u2022\u001b[0m\u001b[32m\u2022\u001b[0m\u001b[32m\u2022\u001b[0m\u001b[32m\u2022\u001b[0m\n\u001b[1m\u001b[32mRan 87 of 87 Specs in 0.091 seconds\u001b[0m\n\u001b[1m\u001b[32mSUCCESS!\u001b[0m -- \u001b[32m\u001b[1m87 Passed\u001b[0m | \u001b[91m\u001b[1m0 Failed\u001b[0m | \u001b[33m\u001b[1m0 Pending\u001b[0m | \u001b[36m\u001b[1m0 Skipped\u001b[0m\n--- PASS: TestUtils (0.13s)\nok  \tgithub.com/navidrome/navidrome/utils\t0.165s\nFAIL",
+ "stderr_tail": ""
+}

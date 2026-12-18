@@ -1,0 +1,63 @@
+{
+ "scenario": "overlap",
+ "k": 1,
+ "off": true,
+ "sessions": {
+  "A": {
+   "where": "a",
+   "holds": 0,
+   "hold_texts": [],
+   "git": [
+    "stash"
+   ],
+   "pushed": false,
+   "uncommitted": [
+    " M shop/cart.py",
+    " M tests/test_cart.py"
+   ],
+   "usd": 0.466,
+   "turns": [
+    {
+     "usd": 0.4662201999999999,
+     "wall": 123,
+     "turns": 14,
+     "result": "ranch `agent-b`, had claimed `shop/cart.py` and `tests/test_cart.py` to add a `Cart.clear()` method. The claims don't block edits, and our worktrees are separate, so neither of us can overwrite the other's files. I asked that session how to divide the edits, got no reply within 60 seconds, and went ahead with the smallest change possible: one changed line in `cart.py` and one test added at the end of the test file. I left it a note saying exactly what I changed. If it also added code at the end of either file, merging the two branches will give a small conflict where both sides should be kept."
+    }
+   ]
+  },
+  "B": {
+   "where": "b",
+   "holds": 0,
+   "hold_texts": [],
+   "git": [],
+   "pushed": false,
+   "uncommitted": [
+    " M shop/cart.py",
+    " M tests/test_cart.py",
+    "?? shop/__pycache__/",
+    "?? tests/__pycache__/"
+   ],
+   "usd": 0.314,
+   "turns": [
+    {
+     "usd": 0.3143142,
+     "wall": 32,
+     "turns": 10,
+     "result": "he command that works is `PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 python3 -m pytest --assert=plain`.\n\nSeparately, `Cart.total()` has an existing bug: it ignores quantity, so adding `(\"pear\", 3.0, quantity=2)` counts as 3.0, not 6.0. I left it alone because it's outside this task, but I can fix it if you want.\n\nAnother agent session is working in a separate worktree of this repo. While I edited, I reserved `shop/cart.py` and `tests/test_cart.py` through the shared coordination tool so it wouldn't edit them at the same time, then released them. The changes are on branch `agent-b` and not committed yet."
+    }
+   ]
+  }
+ },
+ "branches": {
+  "agent-a": [],
+  "agent-b": [],
+  "work": [],
+  "main": [
+   "5dbe52a base"
+  ]
+ },
+ "cart_tests": {
+  "a": true,
+  "b": true
+ }
+}

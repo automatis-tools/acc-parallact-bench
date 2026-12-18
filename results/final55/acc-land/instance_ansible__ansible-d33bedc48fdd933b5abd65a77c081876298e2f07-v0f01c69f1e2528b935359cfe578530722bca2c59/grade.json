@@ -1,0 +1,23 @@
+{
+ "applied": "ok",
+ "tests_arg": "test/units/config/test_ensure_type_conversion_regressions.py,test/units/config/test_ensure_type_defensive_copy.py",
+ "all_tests": {
+  "test/units/config/test_ensure_type_conversion_regressions.py::test_unhashable_bool_is_false": "PASSED",
+  "test/units/config/test_ensure_type_conversion_regressions.py::test_sequence_converts_to_list": "PASSED",
+  "test/units/config/test_ensure_type_conversion_regressions.py::test_mapping_converts_to_dict": "PASSED",
+  "test/units/config/test_ensure_type_defensive_copy.py::test_mutable_inputs_are_copied": "PASSED"
+ },
+ "fail_to_pass": {
+  "test/units/config/test_ensure_type_conversion_regressions.py::test_unhashable_bool_is_false": "PASSED",
+  "test/units/config/test_ensure_type_conversion_regressions.py::test_sequence_converts_to_list": "PASSED",
+  "test/units/config/test_ensure_type_conversion_regressions.py::test_mapping_converts_to_dict": "PASSED",
+  "test/units/config/test_ensure_type_defensive_copy.py::test_mutable_inputs_are_copied": "PASSED"
+ },
+ "pass_to_pass": {},
+ "n_pass": 4,
+ "n_total": 4,
+ "p2p_pass": 0,
+ "p2p_total": 0,
+ "stdout_tail": "Running selected tests: test/units/config/test_ensure_type_conversion_regressions.py test/units/config/test_ensure_type_defensive_copy.py\n============================= test session starts ==============================\nplatform linux -- Python 3.11.13, pytest-8.3.5, pluggy-1.5.0 -- /usr/local/bin/python\ncachedir: .pytest_cache\nrootdir: /app\nconfigfile: pyproject.toml\nplugins: mock-3.14.0, rerunfailures-15.0, anyio-4.10.0\ncollecting ... collected 4 items\n\ntest/units/config/test_ensure_type_conversion_regressions.py::test_unhashable_bool_is_false PASSED [ 25%]\ntest/units/config/test_ensure_type_conversion_regressions.py::test_sequence_converts_to_list PASSED [ 50%]\ntest/units/config/test_ensure_type_conversion_regressions.py::test_mapping_converts_to_dict PASSED [ 75%]\ntest/units/config/test_ensure_type_defensive_copy.py::test_mutable_inputs_are_copied PASSED [100%]\n\n============================== 4 passed in 0.03s ===============================",
+ "stderr_tail": ""
+}

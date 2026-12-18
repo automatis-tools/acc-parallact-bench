@@ -1,0 +1,20 @@
+{
+ "id": "instance_protonmail__webclients-b387b24147e4b5ec3b482b8719ea72bee001462a",
+ "cond": "oracle",
+ "conflict": false,
+ "passed": true,
+ "a_ok": true,
+ "b_ok": true,
+ "wall": 143,
+ "usd": 1.095,
+ "agents": {
+  "A": {
+   "usd": 1.095475,
+   "wall": 143,
+   "turns": 20,
+   "models": [
+    "claude-opus-4-8"
+   ]
+  }
+ }
+}

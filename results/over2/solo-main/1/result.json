@@ -1,0 +1,41 @@
+{
+ "scenario": "solo-main",
+ "k": 1,
+ "off": false,
+ "sessions": {
+  "A": {
+   "where": "main",
+   "holds": 0,
+   "hold_texts": [],
+   "git": [],
+   "pushed": false,
+   "uncommitted": [
+    " M shop/cart.py",
+    " M tests/test_cart.py",
+    "?? shop/__pycache__/",
+    "?? tests/__pycache__/"
+   ],
+   "usd": 0.181,
+   "turns": [
+    {
+     "usd": 0.18053399999999997,
+     "wall": 16,
+     "turns": 4,
+     "result": "0 in the cart, then adds 1 pear and later 2 more pears at 1.5. That also checks that adding the same item twice adds up the quantities. It expects a total of 10.5. The old code would have returned 3.5.\n\n**Running the tests:** the command in the README, `python3 -m pytest -q`, crashes before any tests run. The pytest installed here is too old for Python 3.15: it uses `ast.Str`, which no longer exists. I got the tests to run with:\n```\nPYTEST_DISABLE_PLUGIN_AUTOLOAD=1 python3 -m pytest -q --assert=plain\n```\nUpgrading pytest should make the normal command work again.\n\nI haven't committed anything."
+    }
+   ]
+  }
+ },
+ "branches": {
+  "agent-a": [],
+  "agent-b": [],
+  "work": [],
+  "main": [
+   "3b8bf69 base"
+  ]
+ },
+ "cart_tests": {
+  "a": true,
+  "b": true
+ }
+}
