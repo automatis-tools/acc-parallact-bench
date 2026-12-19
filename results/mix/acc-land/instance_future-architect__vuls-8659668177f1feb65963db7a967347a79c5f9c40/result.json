@@ -1,0 +1,33 @@
+{
+ "id": "instance_future-architect__vuls-8659668177f1feb65963db7a967347a79c5f9c40",
+ "cond": "acc-land",
+ "conflict": false,
+ "passed": true,
+ "a_ok": true,
+ "b_ok": true,
+ "wall": 175,
+ "usd": 0.768,
+ "agents": {
+  "A": {
+   "usd": 0.7680454,
+   "wall": 175,
+   "turns": 21,
+   "models": [
+    "claude-opus-5-5"
+   ]
+  },
+  "B": {
+   "usd": 0,
+   "wall": 119,
+   "turns": 1,
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "tokens": {
+    "input_tokens": 544315,
+    "cached_input_tokens": 517301,
+    "output_tokens": 3626
+   }
+  }
+ }
+}

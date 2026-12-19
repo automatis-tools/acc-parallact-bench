@@ -1,0 +1,33 @@
+{
+ "id": "instance_element-hq__element-web-33299af5c9b7a7ec5a9c31d578d4ec5b18088fb7-vnan",
+ "cond": "unaware",
+ "conflict": true,
+ "passed": false,
+ "a_ok": false,
+ "b_ok": false,
+ "wall": 235,
+ "usd": 0.514,
+ "agents": {
+  "A": {
+   "usd": 0.5138334,
+   "wall": 235,
+   "turns": 21,
+   "models": [
+    "claude-opus-5-5"
+   ]
+  },
+  "B": {
+   "usd": 0,
+   "wall": 196,
+   "turns": 1,
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "tokens": {
+    "input_tokens": 910902,
+    "cached_input_tokens": 864488,
+    "output_tokens": 7437
+   }
+  }
+ }
+}

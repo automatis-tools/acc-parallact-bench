@@ -1,0 +1,33 @@
+{
+ "id": "instance_NodeBB__NodeBB-f9ce92df988db7c1ae55d9ef96d247d27478bc70-vf2cf3cbd463b7ad942381f1c6d077626485a1e9e",
+ "cond": "unaware",
+ "conflict": true,
+ "passed": false,
+ "a_ok": false,
+ "b_ok": false,
+ "wall": 153,
+ "usd": 0.207,
+ "agents": {
+  "A": {
+   "usd": 0.20709,
+   "wall": 15,
+   "turns": 6,
+   "models": [
+    "claude-opus-5-5"
+   ]
+  },
+  "B": {
+   "usd": 0,
+   "wall": 153,
+   "turns": 1,
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "tokens": {
+    "input_tokens": 795818,
+    "cached_input_tokens": 747942,
+    "output_tokens": 4841
+   }
+  }
+ }
+}

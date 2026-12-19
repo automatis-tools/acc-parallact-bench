@@ -1,0 +1,19 @@
+{
+ "applied": "ok",
+ "tests_arg": "test/sorted-topics-old.js,test/sorted-topics-popular-ties.js",
+ "all_tests": {
+  "test/sorted-topics-old.js | Sorted topics old order returns category topics oldest first": "PASSED",
+  "test/sorted-topics-popular-ties.js | Popular topic tie breaking prefers recent activity when reply counts are equal": "PASSED"
+ },
+ "fail_to_pass": {
+  "test/sorted-topics-old.js | Sorted topics old order returns category topics oldest first": "PASSED",
+  "test/sorted-topics-popular-ties.js | Popular topic tie breaking prefers recent activity when reply counts are equal": "PASSED"
+ },
+ "pass_to_pass": {},
+ "n_pass": 2,
+ "n_total": 2,
+ "p2p_pass": 0,
+ "p2p_total": 0,
+ "stdout_tail": "  * nodebb-plugin-dbsearch\n  * nodebb-widget-essentials\n  * nodebb-theme-persona\n\ninfo: [plugins] Plugins OK\ninfo: [api] Adding 0 route(s) to `api/v3/plugins`\ninfo: [router] Routes added\ninfo: NodeBB Ready\ninfo: Enabling 'trust proxy'\ninfo: NodeBB is now listening on: 0.0.0.0:4567\ninfo: test_database flushed\ninfo: Populating database with default configs, if not already set...\n\ninfo: Giving default global privileges...\n\ninfo: Enabling default plugins\n\ninfo: [install/enableDefaultPlugins] activating default plugins {\"0\":\"nodebb-plugin-dbsearch\",\"1\":\"nodebb-widget-essentials\"}\ninfo: test_database flushed\ninfo: Populating database with default configs, if not already set...\n\ninfo: Giving default global privileges...\n\ninfo: Enabling default plugins\n\ninfo: [install/enableDefaultPlugins] activating default plugins {\"0\":\"nodebb-plugin-dbsearch\",\"1\":\"nodebb-widget-essentials\"}\n{\n  \"stats\": {\n    \"suites\": 2,\n    \"tests\": 2,\n    \"passes\": 2,\n    \"pending\": 0,\n    \"failures\": 0,\n    \"start\": \"2026-12-19T00:48:26.896Z\",\n    \"end\": \"2026-12-19T00:48:27.479Z\",\n    \"duration\": 583\n  },\n  \"tests\": [\n    {\n      \"title\": \"returns category topics oldest first\",\n      \"fullTitle\": \"Sorted topics old order returns category topics oldest first\",\n      \"file\": \"/app/test/sorted-topics-old.js\",\n      \"duration\": 7,\n      \"currentRetry\": 0,\n      \"speed\": \"fast\",\n      \"err\": {}\n    },\n    {\n      \"title\": \"prefers recent activity when reply counts are equal\",\n      \"fullTitle\": \"Popular topic tie breaking prefers recent activity when reply counts are equal\",\n      \"file\": \"/app/test/sorted-topics-popular-ties.js\",\n      \"duration\": 4,\n      \"currentRetry\": 0,\n      \"speed\": \"fast\",\n      \"err\": {}\n    }\n  ],\n  \"pending\": [],\n  \"failures\": [],\n  \"passes\": [\n    {\n      \"title\": \"returns category topics oldest first\",\n      \"fullTitle\": \"Sorted topics old order returns category topics oldest first\",\n      \"file\": \"/app/test/sorted-topics-old.js\",\n      \"duration\": 7,\n      \"currentRetry\": 0,\n      \"speed\": \"fast\",\n      \"err\": {}\n    },\n    {\n      \"title\": \"prefers recent activity when reply counts are equal\",\n      \"fullTitle\": \"Popular topic tie breaking prefers recent activity when reply counts are equal\",\n      \"file\": \"/app/test/sorted-topics-popular-ties.js\",\n      \"duration\": 4,\n      \"currentRetry\": 0,\n      \"speed\": \"fast\",\n      \"err\": {}\n    }\n  ]\n}",
+ "stderr_tail": ""
+}

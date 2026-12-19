@@ -1,0 +1,33 @@
+{
+ "id": "instance_internetarchive__openlibrary-5069b09e5f64428dce59b33455c8bb17fe577070-v8717e18970bcdc4e0d2cea3b1527752b21e74866",
+ "cond": "unaware",
+ "conflict": true,
+ "passed": false,
+ "a_ok": false,
+ "b_ok": false,
+ "wall": 184,
+ "usd": 0.555,
+ "agents": {
+  "A": {
+   "usd": 0.5552512000000001,
+   "wall": 97,
+   "turns": 15,
+   "models": [
+    "claude-opus-5-5"
+   ]
+  },
+  "B": {
+   "usd": 0,
+   "wall": 184,
+   "turns": 1,
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "tokens": {
+    "input_tokens": 551309,
+    "cached_input_tokens": 516645,
+    "output_tokens": 7775
+   }
+  }
+ }
+}

@@ -1,0 +1,33 @@
+{
+ "id": "instance_ansible__ansible-de01db08d00c8d2438e1ba5989c313ba16a145b0-vba6da65a0f3baefda7a058ebbd0a8dcafb8512f5",
+ "cond": "unaware",
+ "conflict": true,
+ "passed": false,
+ "a_ok": false,
+ "b_ok": false,
+ "wall": 88,
+ "usd": 0.463,
+ "agents": {
+  "A": {
+   "usd": 0.46303520000000004,
+   "wall": 56,
+   "turns": 14,
+   "models": [
+    "claude-opus-5-5"
+   ]
+  },
+  "B": {
+   "usd": 0,
+   "wall": 88,
+   "turns": 1,
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "tokens": {
+    "input_tokens": 264358,
+    "cached_input_tokens": 248733,
+    "output_tokens": 3484
+   }
+  }
+ }
+}

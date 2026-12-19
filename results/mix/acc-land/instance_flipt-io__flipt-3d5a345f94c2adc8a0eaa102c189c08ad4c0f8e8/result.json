@@ -1,0 +1,33 @@
+{
+ "id": "instance_flipt-io__flipt-3d5a345f94c2adc8a0eaa102c189c08ad4c0f8e8",
+ "cond": "acc-land",
+ "conflict": false,
+ "passed": false,
+ "a_ok": false,
+ "b_ok": false,
+ "wall": 221,
+ "usd": 0.804,
+ "agents": {
+  "A": {
+   "usd": 0.8042446000000002,
+   "wall": 151,
+   "turns": 20,
+   "models": [
+    "claude-opus-5-5"
+   ]
+  },
+  "B": {
+   "usd": 0,
+   "wall": 221,
+   "turns": 1,
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "tokens": {
+    "input_tokens": 1512556,
+    "cached_input_tokens": 1456487,
+    "output_tokens": 7772
+   }
+  }
+ }
+}

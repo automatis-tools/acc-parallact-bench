@@ -267,3 +267,24 @@ because the driver looked for ACC in the plain home; the home was fixed.
 | Codex CLI 0.179.0 | dff4bebb18d09865a49a8175b4872cbeebeef752e60cdce0d061fa94ad5ab7bf |
 
 Codex reports tokens, not a price, so `usd` in these results is Claude's side only.
+
+## Result, Claude Code with Codex, v1, 50 pairs
+
+All 100 runs are valid; none was run again.
+
+| Condition | Both tasks pass after a plain merge | 95% interval (Wilson) | Conflicts | Nominal USD per pair, Claude side |
+|---|---|---|---|---|
+| unaware | 8 | 8-28% | 39 | 0.49 |
+| acc-land (ACC 0.18.0, published) | 36 | 58-82% | 3 | 0.73 |
+
+Paired, exact McNemar, two-sided: acc-land against unaware 29:1, p=5.8e-8.
+
+Solo ability (`bench/solo.py mix`): Claude's own branch of the `unaware` run passes its own tests in 47 pairs, Codex's in 45,
+both in 42. Of those 42, unaware passes 8 and acc-land 36; of the other 8, neither passes.
+
+In 46 pairs both sessions landed. Codex merged Claude's commit in 17 pairs, Claude merged Codex's in 12, and 17 needed no merge.
+The three acc-land conflicts are Codex's own decisions: each time it was asked to merge Claude's commit, read it, and declined,
+saying the commit removed behaviour its own task required (ansible 9a21e247, protonmail 1501eb76, qutebrowser 77c35579). The other
+three lost pairs of the 42 merged and failed a test. Two Claude Code sessions on the same pairs (`final55-default`) passed 39 of
+their 41; one run per pair cannot say whether the gap comes from the client, the model or chance. Limits: one run per pair, Codex
+in `codex exec` with both bypass flags, cost counted for Claude only.

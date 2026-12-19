@@ -1,0 +1,33 @@
+{
+ "id": "instance_navidrome__navidrome-66b74c81f115c78cb69910b0472eeb376750efc4",
+ "cond": "acc-land",
+ "conflict": false,
+ "passed": false,
+ "a_ok": false,
+ "b_ok": false,
+ "wall": 262,
+ "usd": 1.019,
+ "agents": {
+  "A": {
+   "usd": 1.0188336000000002,
+   "wall": 162,
+   "turns": 19,
+   "models": [
+    "claude-opus-5-5"
+   ]
+  },
+  "B": {
+   "usd": 0,
+   "wall": 262,
+   "turns": 1,
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "tokens": {
+    "input_tokens": 1871312,
+    "cached_input_tokens": 1796476,
+    "output_tokens": 10113
+   }
+  }
+ }
+}

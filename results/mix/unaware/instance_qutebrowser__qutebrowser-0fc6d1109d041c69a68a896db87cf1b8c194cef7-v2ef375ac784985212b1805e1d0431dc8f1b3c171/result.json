@@ -1,0 +1,33 @@
+{
+ "id": "instance_qutebrowser__qutebrowser-0fc6d1109d041c69a68a896db87cf1b8c194cef7-v2ef375ac784985212b1805e1d0431dc8f1b3c171",
+ "cond": "unaware",
+ "conflict": true,
+ "passed": false,
+ "a_ok": false,
+ "b_ok": false,
+ "wall": 203,
+ "usd": 1.062,
+ "agents": {
+  "A": {
+   "usd": 1.0618294000000006,
+   "wall": 203,
+   "turns": 32,
+   "models": [
+    "claude-opus-5-5"
+   ]
+  },
+  "B": {
+   "usd": 0,
+   "wall": 91,
+   "turns": 1,
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "tokens": {
+    "input_tokens": 547698,
+    "cached_input_tokens": 514521,
+    "output_tokens": 3152
+   }
+  }
+ }
+}
