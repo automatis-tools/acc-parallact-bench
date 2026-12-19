@@ -11,10 +11,17 @@ results/*
 !results/final55-default/
 !results/over2/
 !results/over2-off/
+!results/mix/
 results/over2*/**/*
 !results/over2*/**/
 !results/over2*/**/result.json
 results/final*/**/*
+results/mix/**/*
+!results/mix/**/
+!results/mix/**/result.json
+!results/mix/**/grade.json
+!results/mix/**/solo.json
+!results/mix/invalid.jsonl
 !results/final*/**/
 !results/final*/**/result.json
 !results/final*/**/grade.json

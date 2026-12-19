@@ -244,3 +244,26 @@ Landing keeps a turn open and asks the agent to commit or to merge. Does that ma
   first session asked its user instead. That call is left to the agent ("if it does something your user would not
   accept, do not merge it").
 - Where landing does work, a run cost 12-40% more: each held turn is one more model call.
+
+## Claude Code with Codex: freeze, 2026-12-19T00:44:22Z
+
+The maintainer asked for this run on 2026-12-18, after ACC 0.18.0 was published: landing is meant for different coding agents,
+not two sessions of one. Plan: tag `mix`, the 50 v1 pairs, conditions `unaware` and `acc-land`, one run each, parallel 3,
+the same order. Claude Code (Opus 5.5, effort high, the same client file) takes task A; Codex CLI 0.179.0 in `codex exec`
+(gpt-6.2-sol, effort high, web search off) takes task B. Codex runs with `--dangerously-bypass-approvals-and-sandbox` and
+`--dangerously-bypass-hook-trust`, as Claude Code runs with `bypassPermissions`; both run inside the same sandbox-exec profile.
+`acc-land` uses the published 0.18.0 archive, installed for both clients with `bench/make_mix_home.sh`. Nothing below changes
+until the run is complete; invalid runs are logged and run again.
+
+Before the freeze, two v2 pairs ran in both conditions (`smoke-mix`, not published): unaware conflicted in both; with landing,
+Codex merged Claude's commit in one pair and Claude merged Codex's in the other, and both pairs passed. One more v2 pair was invalid
+because the driver looked for ACC in the plain home; the home was fixed.
+
+| What | SHA-256 |
+|---|---|
+| bench/drive_mix.py | bee0f8700562c73d14f65655093214b9fc2b32421c594b72aa995c53872162d9 |
+| ACC 0.18.0, published archive | f0e48baf61813a4def7c3e06a0ed64b0ed0b817dd2e826fb4c0a66d2fd9de6e3 |
+| Claude Code 2.1.349 | 772efbb8ed75c3506235e2fcdeb5a2cb823f8dc660971e0f9e6316b36c8b9e5f |
+| Codex CLI 0.179.0 | dff4bebb18d09865a49a8175b4872cbeebeef752e60cdce0d061fa94ad5ab7bf |
+
+Codex reports tokens, not a price, so `usd` in these results is Claude's side only.
