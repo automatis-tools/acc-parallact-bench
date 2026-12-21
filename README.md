@@ -357,3 +357,23 @@ Claude's commit into its own branch because both changed the same lines, and the
 | Codex CLI 0.179.0 | dff4bebb18d09865a49a8175b4872cbeebeef752e60cdce0d061fa94ad5ab7bf |
 
 `drive_mix2.py` differs from `drive_mix.py` in the home and in how it finds landing's state.
+
+## Result, Claude Code with Codex, apart unless the same lines change, v1, 50 pairs
+
+All 50 runs are valid; none was run again.
+
+| Condition | Both tasks pass after a plain merge | 95% interval (Wilson) | Conflicts | Nominal USD per pair, Claude side |
+|---|---|---|---|---|
+| unaware (`mix`) | 8 | 8-28% | 39 | 0.49 |
+| acc-land, always merges (ACC 0.18.0, `mix`) | 36 | 58-82% | 3 | 0.73 |
+| acc-land, apart unless the same lines change (2ca55497) | 34 | 54-79% | 4 | 0.68 |
+
+Paired, exact McNemar, two-sided: against unaware 26:0, p=3e-8; against the landing that always merges 3:5, p=0.73.
+
+In 17 pairs one session merged the other's commit into its own branch, because both changed the same lines; 13 of them pass.
+Of the 42 pairs where both agents did their task alone (`solo.py mix`), 34 pass. All four conflicts are Codex's own decisions,
+each before its trial merge: it read Claude's commit and declined, saying the commit broke its own requirement (protonmail
+1501eb76, ansible d33bedc4, qutebrowser 77c35579) or could expose stored password hashes (NodeBB cfc237c2). Two of those pairs
+were declined in the `mix` run as well. Limits: one run per pair, Codex in `codex exec` with both bypass flags, cost counted
+for Claude only.
+
