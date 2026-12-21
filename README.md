@@ -17,11 +17,15 @@ Both tasks pass after the merge, of 50 pairs, Claude Opus 5.5:
 | [ACC](https://github.com/automatis-tools/agents-can-communicate) 0.16.1: messages and claims | 8 | 38 |
 | ParallACT's message channel and its sync prompt | 20 | 23 |
 | the landing mechanism as a script, without ACC | 40 | 0 |
-| ACC with landing, on by default | 42 | 0 |
+| ACC 0.18.0 with landing: the second session merges the first one's commit | 42 | 0 |
+| ACC with landing after PR #484: each branch keeps only its own task unless both change the same lines | 39 | 0 |
 | one agent that does both tasks (the ceiling) | 42 | 0 |
 
-Landing is the mechanism measured here: the session that finishes second merges what the first one committed and runs
-the tests before its turn ends. It is in ACC from 0.18.0, on by default.
+Landing is the mechanism measured here: the session that finishes second brings its work together with what the first one
+committed and runs the tests before its turn ends. In ACC 0.18.0 it merges that commit into its own branch. After PR #484
+it tries the merge in a temporary worktree and keeps its branch apart, so that each pull request carries only its own task;
+only when both tasks change the same lines, which Git cannot merge otherwise, does it merge the commit in and say which
+pull request goes first. With Claude Code on one task and Codex on the other: 8 unaware, 36 with 0.18.0, 34 after PR #484.
 
 How to read this repository:
 - The protocol below was written before each final run, with the SHA-256 of the driver, the ACC archive and the client.
@@ -29,10 +33,10 @@ How to read this repository:
   and were run again.
 - `results/<tag>/<condition>/<pair>/result.json` is each run's outcome, `grade.json` its test results, `solo.json`
   (unaware runs) whether each agent's own branch passes its own tests. Published tags: `final` (Opus 4.8),
-  `final55` (Opus 5.5, six conditions), `final55-default` (Opus 5.5, landing as released), and `over2`,
-  `over2-off` (the overreach check at the end). Development runs, transcripts and patches stay local.
+  `final55` (Opus 5.5, six conditions), `final55-default` (Opus 5.5, landing as released), `mix` (Claude Code with
+  Codex), `final55-mwn` and `mix-mwn` (landing after PR #484), and `over2`, `over2-off` (the overreach check). Development runs, transcripts and patches stay local.
 - To rerun: clone ParallACT at commit `c212deb174fbc8980212cc1bde5b3f047941f332` into `vendor/parallact`, build its
-  Docker images, and run `bench/drive55b.py` as the protocol says. Dollar figures are nominal API prices reported by the
+  Docker images, and run `bench/drive55c.py` or `bench/drive_mix2.py` as the protocol says. Dollar figures are nominal API prices reported by the
   client; the runs used a subscription.
 - Written by the maintainer of ACC.
 

@@ -4,7 +4,7 @@ work/
 logs/
 __pycache__/
 .DS_Store
-# Only the three final runs are published, and only their summaries and grading.
+# Only the final runs are published, and only their summaries and grading.
 results/*
 !results/final/
 !results/final55/
@@ -12,16 +12,18 @@ results/*
 !results/over2/
 !results/over2-off/
 !results/mix/
+!results/final55-mwn/
+!results/mix-mwn/
 results/over2*/**/*
 !results/over2*/**/
 !results/over2*/**/result.json
 results/final*/**/*
-results/mix/**/*
-!results/mix/**/
-!results/mix/**/result.json
-!results/mix/**/grade.json
-!results/mix/**/solo.json
-!results/mix/invalid.jsonl
+results/mix*/**/*
+!results/mix*/**/
+!results/mix*/**/result.json
+!results/mix*/**/grade.json
+!results/mix*/**/solo.json
+!results/mix*/invalid.jsonl
 !results/final*/**/
 !results/final*/**/result.json
 !results/final*/**/grade.json

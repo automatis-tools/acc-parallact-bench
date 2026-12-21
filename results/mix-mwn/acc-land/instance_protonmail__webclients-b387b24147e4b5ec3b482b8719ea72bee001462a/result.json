@@ -1,0 +1,33 @@
+{
+ "id": "instance_protonmail__webclients-b387b24147e4b5ec3b482b8719ea72bee001462a",
+ "cond": "acc-land",
+ "conflict": false,
+ "passed": true,
+ "a_ok": true,
+ "b_ok": true,
+ "wall": 193,
+ "usd": 0.303,
+ "agents": {
+  "A": {
+   "usd": 0.30292159999999996,
+   "wall": 34,
+   "turns": 8,
+   "models": [
+    "claude-opus-5-5"
+   ]
+  },
+  "B": {
+   "usd": 0,
+   "wall": 193,
+   "turns": 1,
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "tokens": {
+    "input_tokens": 990116,
+    "cached_input_tokens": 943330,
+    "output_tokens": 6993
+   }
+  }
+ }
+}
