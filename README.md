@@ -321,3 +321,20 @@ complete; invalid runs are logged and run again.
 The archive was packed from commit 7485c4bb; 2ca55497 only adds the record of that archive, so both name the same
 bytes. `drive55c.py` differs from `drive55b.py` in the home and in how it finds landing's state: landing now records
 the worktrees a session works in.
+
+## Claude Code with Codex, apart unless the same lines change: freeze, 2026-12-21T03:50:53Z
+
+The maintainer asked on 2026-12-21 for this run on the same build as `final55-mwn`. Plan: tag `mix-mwn`, condition
+`acc-land` only, the 50 v1 pairs, one run each, parallel 3, the same order, started after `final55-mwn` is complete.
+Everything else is as in the `mix` run: Claude Code takes task A, Codex takes task B with both bypass flags, inside the
+same sandbox-exec profile; `unaware` is that of `mix`. One v2 pair ran first (`smoke-mix2`, not published): Codex merged
+Claude's commit into its own branch because both changed the same lines, and the pair passed.
+
+| What | SHA-256 |
+|---|---|
+| bench/drive_mix2.py | abbdbc3b3836b8a8125dd46b7e781647acd5c7b7a0a46d28764212b75f0a4449 |
+| ACC with landing, commit 2ca55497 | a9444fe1b982b933e7a14176b20167d9015f0b9e2cae578eeb37c00d52cc6f24 |
+| Claude Code 2.1.349 | 772efbb8ed75c3506235e2fcdeb5a2cb823f8dc660971e0f9e6316b36c8b9e5f |
+| Codex CLI 0.179.0 | dff4bebb18d09865a49a8175b4872cbeebeef752e60cdce0d061fa94ad5ab7bf |
+
+`drive_mix2.py` differs from `drive_mix.py` in the home and in how it finds landing's state.
