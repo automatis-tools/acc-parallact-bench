@@ -322,6 +322,25 @@ The archive was packed from commit 7485c4bb; 2ca55497 only adds the record of th
 bytes. `drive55c.py` differs from `drive55b.py` in the home and in how it finds landing's state: landing now records
 the worktrees a session works in.
 
+## Result, landing apart unless the same lines change, v1, 50 pairs
+
+All 50 runs are valid; none was run again.
+
+| Condition | Both tasks pass after a plain merge | 95% interval (Wilson) | Conflicts | Nominal USD per pair |
+|---|---|---|---|---|
+| acc-land, apart unless the same lines change (2ca55497) | 39 | 65-87% | 0 | 1.49 |
+| acc-land, default on, always merges (`final55-default`) | 42 | 71-92% | 0 | 1.43 |
+| oracle (one agent with both tasks, `final55`) | 42 | 71-92% | 0 | 0.87 |
+
+Paired, exact McNemar, two-sided: against unaware of `final55` 35:1, p=1.1e-9; against sync-file 19:0, p=3.8e-6; against the
+landing that always merges (`final55-default`) 1:4, p=0.38; against oracle 3:6, p=0.51.
+
+In 19 pairs the second session merged the first one's commit into its own branch, because both changed the same lines; 17 of
+them pass. In 31 pairs each branch kept only its own task; 22 of them pass. Of the 41 pairs where both agents did their task
+alone, 37 pass; of the other 9, 2. The four lost pairs of the 41 merged cleanly and failed a test of one task. Keeping branches
+apart where Git allows it cost 3 pairs against the landing that always merges, within what one run per pair can tell from chance.
+Limits: one client, one run per pair, compared with conditions run on earlier days.
+
 ## Claude Code with Codex, apart unless the same lines change: freeze, 2026-12-21T03:50:53Z
 
 The maintainer asked on 2026-12-21 for this run on the same build as `final55-mwn`. Plan: tag `mix-mwn`, condition
