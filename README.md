@@ -303,6 +303,7 @@ that one agent can solve (v2, the pairs where `oracle` passed), Opus 5.5, one ru
 |---|---|---|---|
 | landing as merged in #484, every branch apart (6e8b1f07) | 9 | 4 | 0 |
 | apart unless both change the same lines (5acbd4f6) | 14 | 0 | 8 |
+| the same after review: the fallback merge made in a temporary worktree, the branch moved to it with `--ff-only` (3aebd147) | 13 | 0 | 7 |
 
 Git merges two branches that change the same lines only when one of them already holds the other's change. With
 every branch apart, the second session resolved those merges in its temporary worktree, left its own branch as it
@@ -343,6 +344,9 @@ In 19 pairs the second session merged the first one's commit into its own branch
 them pass. In 31 pairs each branch kept only its own task; 22 of them pass. Of the 41 pairs where both agents did their task
 alone, 37 pass; of the other 9, 2. The four lost pairs of the 41 merged cleanly and failed a test of one task. Keeping branches
 apart where Git allows it cost 3 pairs against the landing that always merges, within what one run per pair can tell from chance.
+After this run, review changed the request (3aebd147): the fallback merge is made and tested in a temporary worktree and the
+branch moves to it, so the peer's tests never run in the session's own checkout. That text was checked on the development
+pairs only (table above), not on this set.
 Limits: one client, one run per pair, compared with conditions run on earlier days.
 
 ## Claude Code with Codex, apart unless the same lines change: freeze, 2026-12-21T03:50:53Z
