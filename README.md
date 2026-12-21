@@ -288,3 +288,36 @@ saying the commit removed behaviour its own task required (ansible 9a21e247, pro
 three lost pairs of the 42 merged and failed a test. Two Claude Code sessions on the same pairs (`final55-default`) passed 39 of
 their 41; one run per pair cannot say whether the gap comes from the client, the model or chance. Limits: one run per pair, Codex
 in `codex exec` with both bypass flags, cost counted for Claude only.
+
+## Landing after PR #484: development, 2026-12-21
+
+PR #484 changed what the session that finishes second is asked to do: it tries the merge in a temporary worktree
+and changes only its own branch, so that each pull request carries only its own task. On the 15 development pairs
+that one agent can solve (v2, the pairs where `oracle` passed), Opus 5.5, one run each:
+
+| Build | Both tasks pass after a plain merge | Conflicts | Pairs where one branch took the other's commit |
+|---|---|---|---|
+| landing as merged in #484, every branch apart (6e8b1f07) | 9 | 4 | 0 |
+| apart unless both change the same lines (5acbd4f6) | 14 | 0 | 8 |
+
+Git merges two branches that change the same lines only when one of them already holds the other's change. With
+every branch apart, the second session resolved those merges in its temporary worktree, left its own branch as it
+was and handed the conflict to whoever merges. The second build lets it merge the first one's commit into its own
+branch only then, and say which commit to merge first. Its text was chosen on these pairs only; the final set below
+was not run before the freeze. Tags `smoke-trial`, `dev-trial` and `dev-mwn` stay local, like other development runs.
+
+## Landing apart unless the same lines change: freeze, 2026-12-21T03:45:30Z
+
+Plan: tag `final55-mwn`, condition `acc-land` only, the 50 v1 pairs, one run each, parallel 3, the same order, Opus 5.5,
+effort high, the same client file. The other conditions are those of `final55`. Nothing below changes until the run is
+complete; invalid runs are logged and run again.
+
+| What | SHA-256 |
+|---|---|
+| bench/drive55c.py | 47621c23ceece06bf2e25699b04a1c705abbbabc0ff533514f88da5ea97b68cc |
+| ACC with landing, commit 2ca55497 | a9444fe1b982b933e7a14176b20167d9015f0b9e2cae578eeb37c00d52cc6f24 |
+| Claude Code 2.1.349 | 772efbb8ed75c3506235e2fcdeb5a2cb823f8dc660971e0f9e6316b36c8b9e5f |
+
+The archive was packed from commit 7485c4bb; 2ca55497 only adds the record of that archive, so both name the same
+bytes. `drive55c.py` differs from `drive55b.py` in the home and in how it finds landing's state: landing now records
+the worktrees a session works in.
