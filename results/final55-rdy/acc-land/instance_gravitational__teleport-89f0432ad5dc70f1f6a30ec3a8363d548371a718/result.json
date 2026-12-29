@@ -1,0 +1,28 @@
+{
+ "id": "instance_gravitational__teleport-89f0432ad5dc70f1f6a30ec3a8363d548371a718",
+ "cond": "acc-land",
+ "conflict": false,
+ "passed": false,
+ "a_ok": false,
+ "b_ok": false,
+ "wall": 176,
+ "usd": 1.138,
+ "agents": {
+  "A": {
+   "usd": 0.7222302000000002,
+   "wall": 176,
+   "turns": 22,
+   "models": [
+    "claude-opus-5-5"
+   ]
+  },
+  "B": {
+   "usd": 0.41537359999999995,
+   "wall": 110,
+   "turns": 12,
+   "models": [
+    "claude-opus-5-5"
+   ]
+  }
+ }
+}

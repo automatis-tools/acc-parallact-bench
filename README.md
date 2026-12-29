@@ -19,6 +19,7 @@ Both tasks pass after the merge, of 50 pairs, Claude Opus 5.5:
 | the landing mechanism as a script, without ACC | 40 | 0 |
 | ACC 0.18.0 with landing: the second session merges the first one's commit | 42 | 0 |
 | ACC with landing after PR #484: each branch keeps only its own task unless both change the same lines | 39 | 0 |
+| ACC that asks only about finished branches: a session says its branch is ready | 38 | 0 |
 | one agent that does both tasks (the ceiling) | 42 | 0 |
 
 Landing is the mechanism measured here: the session that finishes second brings its work together with what the first one
@@ -34,9 +35,9 @@ How to read this repository:
 - `results/<tag>/<condition>/<pair>/result.json` is each run's outcome, `grade.json` its test results, `solo.json`
   (unaware runs) whether each agent's own branch passes its own tests. Published tags: `final` (Opus 4.8),
   `final55` (Opus 5.5, six conditions), `final55-default` (Opus 5.5, landing as released), `mix` (Claude Code with
-  Codex), `final55-mwn` and `mix-mwn` (landing after PR #484), and `over2`, `over2-off` (the overreach check). Development runs, transcripts and patches stay local.
+  Codex), `final55-mwn` and `mix-mwn` (landing after PR #484), `final55-rdy` (landing that asks only about finished branches), and `over2`, `over2-off` (the overreach check). Development runs, transcripts and patches stay local.
 - To rerun: clone ParallACT at commit `c212deb174fbc8980212cc1bde5b3f047941f332` into `vendor/parallact`, build its
-  Docker images, and run `bench/drive55c.py` or `bench/drive_mix2.py` as the protocol says. Dollar figures are nominal API prices reported by the
+  Docker images, and run `bench/drive55d.py` or `bench/drive_mix2.py` as the protocol says. Dollar figures are nominal API prices reported by the
   client; the runs used a subscription.
 - Written by the maintainer of ACC.
 
@@ -408,3 +409,30 @@ changes until the run is complete; invalid runs are logged and run again.
 | Claude Code 2.1.349 | 772efbb8ed75c3506235e2fcdeb5a2cb823f8dc660971e0f9e6316b36c8b9e5f |
 
 `drive55d.py` differs from `drive55c.py` in the home only. `bench/ready.py` counts what ACC asked for and who said `ready`.
+
+## Result, landing that asks only about finished branches, v1, 50 pairs
+
+All 50 runs are valid; none was run again.
+
+| Condition | Both tasks pass after a plain merge | 95% interval (Wilson) | Conflicts | Nominal USD per pair |
+|---|---|---|---|---|
+| acc-land, asks about finished branches (2026-12-29) | 38 | 63-86% | 0 | 1.33 |
+| acc-land, asks at the end of every turn (`final55-mwn`) | 39 | 65-87% | 0 | 1.49 |
+
+Paired, exact McNemar, two-sided: against `final55-mwn` 3:4, p=1; against the landing that always merges (`final55-default`)
+1:5, p=0.22; against unaware of `final55` 34:1, p=2.1e-9; against sync-file 20:2, p=1.2e-4; against oracle 3:7, p=0.34.
+
+| What ACC asked for, 100 sessions | asks about finished branches | asks at the end of every turn |
+|---|---|---|
+| to commit | 0 | 57 |
+| to try a merge | 44 | 45 |
+| whether the branch is ready | 0 | - |
+
+All 100 sessions said their branch was ready on their own. In 27 pairs one branch ended with the other's change in it, 20 of
+them pass; in `final55-mwn` it was 19 pairs, 17 pass. In the other 23 pairs 18 pass (31 and 22). Of the 41 pairs where both
+agents did their task alone, 35 pass (37); of the other 9, 3 (2).
+
+Limits: one client, one run per pair, compared with a run made on an earlier day. Each session has one task and one turn, and
+nobody has to check its work. So this shows that waiting for a finished branch loses no more than one run per pair can tell from
+chance; it does not measure sessions with many turns, where the change is meant to save work and where a session has more
+occasions to forget the command.

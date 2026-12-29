@@ -13,6 +13,7 @@ results/*
 !results/over2-off/
 !results/mix/
 !results/final55-mwn/
+!results/final55-rdy/
 !results/mix-mwn/
 results/over2*/**/*
 !results/over2*/**/
