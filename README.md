@@ -428,10 +428,13 @@ Paired, exact McNemar, two-sided: against `final55-mwn` 3:4, p=1; against the la
 | to try a merge | 44 | 45 |
 | whether the branch is ready | 0 | - |
 
-All 100 sessions said their branch was ready on their own. In 27 pairs one branch ended with the other's change in it, 20 of
+All 100 sessions said their branch was ready on their own; ACC's state has all 100 branches as said to be ready. In 27 pairs one branch ended with the other's change in it, 20 of
 them pass; in `final55-mwn` it was 19 pairs, 17 pass. In the other 23 pairs 18 pass (31 and 22). Of the 41 pairs where both
 agents did their task alone, 35 pass (37); of the other 9, 3 (2).
 
+After the run, a check of `dev-rdy2` found a defect: ACC did not judge one branch that was said to be ready, as the hook at the
+turn's start had run out of time before Git answered. No run above was affected. It was fixed, and the fixed build was run on
+development pairs only (`smoke-rdy3`, not published), not on this set.
 Limits: one client, one run per pair, compared with a run made on an earlier day. Each session has one task and one turn, and
 nobody has to check its work. So this shows that waiting for a finished branch loses no more than one run per pair can tell from
 chance; it does not measure sessions with many turns, where the change is meant to save work and where a session has more

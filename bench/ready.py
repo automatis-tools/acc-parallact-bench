@@ -36,6 +36,9 @@ for tag in sys.argv[1:]:
                   "said it after the question" if first is not None else "never said it"] += 1
             for k in ("question", "trial", "commit", "other"): total[k] += sum(k in x.split("+") for x in ev)
         rows.append((d.name[9:45], "PASS" if r["passed"] else "conflict" if r["conflict"] else "fail", *(",".join(x) or "-" for x in sides)))
+        # ACC's own state: the words can also stand in a message to a peer.
+        entries = json.loads((d / "landing.json").read_text())["sessions"].values()
+        total["landed as ready"] += sum(any(x.get("ready") for x in e.get("landed", [])) for e in entries)
         total["pairs with a trial"] += any("trial" in x for ev in sides for x in ev)
     for x in rows: print(*[c.ljust(w) for c, w in zip(x, (38, 9, 34, 34))])
     print(tag, "pairs", pairs, dict(total))
