@@ -385,3 +385,26 @@ each before its trial merge: it read Claude's commit and declined, saying the co
 were declined in the `mix` run as well. Limits: one run per pair, Codex in `codex exec` with both bypass flags, cost counted
 for Claude only.
 
+## Landing asks only about finished branches: freeze, 2026-12-29T18:18:04Z
+
+Landing before this build took the end of every turn for the end of the work. In this build a branch is finished when it is
+pushed or when its session runs `acc landing ready`; only then are its commits compared. These repositories have no remote, so
+each session has to say it. ACC tells it of the command with the first turn, and asks once when its branch and the peer's
+changed the same file. What a session had committed when it ended counts as finished.
+
+Development, v2 pairs, one run each (not published). `smoke-rdy`, three pairs: one conflict; a session finished first, left its
+work uncommitted and did not say it was ready, as the hint spoke only of a committed branch. The hint now says to commit the
+finished branch, then to say it is ready. `dev-rdy2`, the 15 pairs of `dev-mwn3`: 12 pass, 1 conflict; `dev-mwn3` had 12 and 1.
+29 of 30 sessions said it without being asked.
+
+Plan: tag `final55-rdy`, condition `acc-land` only, the 50 v1 pairs, one run each, parallel 3, the same order, Opus 5.5, effort
+high, the same client file. It is compared with `final55-mwn`, the same landing request at the end of every turn. Nothing below
+changes until the run is complete; invalid runs are logged and run again.
+
+| What | SHA-256 |
+|---|---|
+| bench/drive55d.py | 04a2f0616a69f6d15c0777b20581ca22494b0641a2e72b7d67f3aecf14359003 |
+| ACC with landing, commit 73fcdefa | 66b3d847bd01d1c62b1e695eb9b3b39c2dcad2e4921f0e3092d58f1c9c297a88 |
+| Claude Code 2.1.349 | 772efbb8ed75c3506235e2fcdeb5a2cb823f8dc660971e0f9e6316b36c8b9e5f |
+
+`drive55d.py` differs from `drive55c.py` in the home only. `bench/ready.py` counts what ACC asked for and who said `ready`.
